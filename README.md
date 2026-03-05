@@ -1,4 +1,5 @@
-# MMCE: A Multimodal Knowledge and Reasoning Benchmark for Korean Construction Engineering & Management
+# MMCE: A Multimodal Multitask Understanding and Reasoning Benchmark for Expert Artificial Intelligence in Construction Engineering
+
 
 ## Leaderboard (Subjects)
 
