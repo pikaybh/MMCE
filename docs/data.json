@@ -1,0 +1,182 @@
+[
+  {
+    "Name": "Gemini 2.5 Pro",
+    "Size": "-",
+    "Date": "2025-10-09",
+    "Modality": "multimodal",
+    "Overall": 86,
+    "Val": 85.5,
+    "Test": 86.6,
+    "License": "proprietary"
+  },
+  {
+    "Name": "Gemini 3.0 Pro (Preview)",
+    "Size": "-",
+    "Date": "2026-01-12",
+    "Modality": "multimodal",
+    "Overall": 85.7,
+    "Val": 82.9,
+    "Test": 88.4,
+    "License": "proprietary"
+  },
+  {
+    "Name": "GPT-5",
+    "Size": "-",
+    "Date": "2025-08-26",
+    "Modality": "multimodal",
+    "Overall": 79.8,
+    "Val": 76.2,
+    "Test": 83.3,
+    "License": "proprietary"
+  },
+  {
+    "Name": "Claude Sonnet 4",
+    "Size": "-",
+    "Date": "2025-08-31",
+    "Modality": "multimodal",
+    "Overall": 75.7,
+    "Val": 75,
+    "Test": 76.4,
+    "License": "proprietary"
+  },
+  {
+    "Name": "Claude Opus 4.1",
+    "Size": "-",
+    "Date": "2025-08-29",
+    "Modality": "multimodal",
+    "Overall": 76.6,
+    "Val": 74.5,
+    "Test": 78.8,
+    "License": "proprietary"
+  },
+  {
+    "Name": "GPT-4.1",
+    "Size": "-",
+    "Date": "2025-08-24",
+    "Modality": "multimodal",
+    "Overall": 71.1,
+    "Val": 69.5,
+    "Test": 72.7,
+    "License": "proprietary"
+  },
+  {
+    "Name": "GPT-5.2",
+    "Size": "-",
+    "Date": "2026-01-09",
+    "Modality": "multimodal",
+    "Overall": 75.5,
+    "Val": 68.7,
+    "Test": 82.3,
+    "License": "proprietary"
+  },
+  {
+    "Name": "Gemini 2.5 Flash",
+    "Size": "-",
+    "Date": "2025-09-01",
+    "Modality": "multimodal",
+    "Overall": 68,
+    "Val": 68.4,
+    "Test": 67.7,
+    "License": "proprietary"
+  },
+  {
+    "Name": "GPT-5.1",
+    "Size": "-",
+    "Date": "2026-01-09",
+    "Modality": "multimodal",
+    "Overall": 75.2,
+    "Val": 68,
+    "Test": 82.4,
+    "License": "proprietary"
+  },
+  {
+    "Name": "gpt-oss-20b",
+    "Size": "21B",
+    "Date": "2025-08-27",
+    "Modality": "text-only",
+    "Overall": 63.5,
+    "Val": 60.7,
+    "Test": 66.2,
+    "License": "open-source"
+  },
+  {
+    "Name": "gpt-oss-120b",
+    "Size": "117B",
+    "Date": "2025-08-26",
+    "Modality": "text-only",
+    "Overall": 64.8,
+    "Val": 60.3,
+    "Test": 69.2,
+    "License": "open-source"
+  },
+  {
+    "Name": "llama4:scout",
+    "Size": "109B",
+    "Date": "2025-08-28",
+    "Modality": "multimodal",
+    "Overall": 51.2,
+    "Val": 47,
+    "Test": 55.4,
+    "License": "open-source"
+  },
+  {
+    "Name": "llava-v1.6:13b",
+    "Size": "13B",
+    "Date": "2025-08-28",
+    "Modality": "multimodal",
+    "Overall": 46.5,
+    "Val": 44.4,
+    "Test": 48.6,
+    "License": "open-source"
+  },
+  {
+    "Name": "llava-v1.6:7b",
+    "Size": "7B",
+    "Date": "2025-08-28",
+    "Modality": "multimodal",
+    "Overall": 45.9,
+    "Val": 42.6,
+    "Test": 49.1,
+    "License": "open-source"
+  },
+  {
+    "Name": "Frequent Choice",
+    "Size": "1",
+    "Date": "2025-09-28",
+    "Modality": "None",
+    "Overall": 34.2,
+    "Val": 39.1,
+    "Test": 29.2,
+    "License": "-"
+  },
+  {
+    "Name": "Stratified Random Choice",
+    "Size": "2",
+    "Date": "2025-09-28",
+    "Modality": "None",
+    "Overall": 31.7,
+    "Val": 37.5,
+    "Test": 25.9,
+    "License": "-"
+  },
+  {
+    "Name": "deepseek-vl2",
+    "Size": "27.5B",
+    "Date": "2025-09-08",
+    "Modality": "multimodal",
+    "Overall": 34.9,
+    "Val": 31.4,
+    "Test": 38.3,
+    "License": "open-source"
+  },
+  {
+    "Name": "Random Choice",
+    "Size": "0",
+    "Date": "2025-09-28",
+    "Modality": "None",
+    "Overall": 25.1,
+    "Val": 26.3,
+    "Test": 23.8,
+    "License": "-"
+  }
+]

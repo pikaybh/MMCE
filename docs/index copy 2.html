@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MMCE: A Multimodal Knowledge and Reasoning Benchmark for Korean Construction Engineering & Management | pikaybh</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .hero-section {
+            background: #fff;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        
+        .logo-text {
+            font-size: 3rem;
+            font-weight: 700;
+            color: #1f2937;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .logo-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: white;
+            font-size: 24px;
+        }
+        
+        .subtitle {
+            font-size: 1.5rem;
+            color: #4b5563;
+            font-weight: 400;
+            margin-top: 1rem;
+            line-height: 1.5;
+        }
+        
+        .author-list {
+            color: #6b7280;
+            font-size: 1rem;
+            margin-top: 1.5rem;
+        }
+        
+        .author-list a {
+            color: #3b82f6;
+            text-decoration: none;
+        }
+        
+        .author-list a:hover {
+            text-decoration: underline;
+        }
+
+        .header-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1.25rem;
+            border-radius: 1.5rem;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.2s;
+            border: 1px solid #d1d5db;
+            color: #545454;
+            background-color: white;
+        }
+
+        .header-btn:hover {
+            text-decoration: none;
+            background: #f9fafb;
+            border-color: #9ca3af;
+        }
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1.25rem;
+            border-radius: 0.375rem;
+            font-weight: 500;
+            transition: all 0.2s;
+            border: 1px solid #d1d5db;
+            background: white;
+            color: #374151;
+        }
+        
+        .btn:hover {
+            background: #f9fafb;
+            border-color: #9ca3af;
+        }
+        
+        .section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 1.5rem;
+        }
+        
+        .section-title {
+            font-size: 1.75rem;
+            font-weight: 600;
+            color: #1f2937;
+            margin-bottom: 1.5rem;
+        }
+        
+        .overview-image {
+            width: 100%;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin: 2rem 0;
+        }
+        
+        .news-badge {
+            background: #fef3c7;
+            color: #92400e;
+            padding: 0.25rem 0.75rem;
+            border-radius: 0.375rem;
+            font-weight: 600;
+            font-size: 0.875rem;
+        }
+        
+        .news-item {
+            margin-bottom: 1rem;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid #f3f4f6;
+        }
+        
+        .news-item:last-child {
+            border-bottom: none;
+        }
+        
+        .table-wrapper {
+            overflow-x: auto;
+            overflow-y: visible;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        thead {
+            background: #f9fafb;
+            border-bottom: 2px solid #e5e7eb;
+            position: relative;
+            z-index: 10;
+        }
+        
+        th {
+            padding: 0.75rem 1rem;
+            text-align: left;
+            font-weight: 600;
+            font-size: 0.875rem;
+            color: #374151;
+            position: relative;
+        }
+        
+        td {
+            padding: 0.75rem 1rem;
+            border-bottom: 1px solid #f3f4f6;
+            font-size: 0.875rem;
+        }
+        
+        tbody tr:hover {
+            background: #f9fafb;
+        }
+        
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.25rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        
+        .badge-multimodal {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+        
+        .badge-text {
+            background: #e0e7ff;
+            color: #3730a3;
+        }
+        
+        .badge-open {
+            background: #d1fae5;
+            color: #065f46;
+        }
+        
+        .badge-prop {
+            background: #fce7f3;
+            color: #9f1239;
+        }
+
+        .tooltip-icon {
+            display: inline-block;
+            margin-left: 0.25rem;
+            color: #9ca3af;
+            cursor: help;
+            position: relative;
+        }
+
+        .tooltip-icon:hover {
+            color: #6b7280;
+        }
+
+        .tooltip-text {
+            visibility: hidden;
+            width: 100px;
+            background-color: #1f2937;
+            color: #fff;
+            text-align: left;
+            border-radius: 6px;
+            padding: 0.5rem;
+            position: absolute;
+            z-index: 9999;
+            top: 125%;
+            left: 50%;
+            margin-left: -50px;
+            opacity: 0;
+            transition: opacity 0.3s;
+            font-size: 0.75rem;
+            font-weight: 400;
+            line-height: 1.4;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+        }
+
+        .tooltip-text::after {
+            content: "";
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            margin-left: -5px;
+            border-width: 5px;
+            border-style: solid;
+            border-color: transparent transparent #1f2937 transparent;
+        }
+
+        .tooltip-icon:hover .tooltip-text {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        .carousel-container {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .carousel-wrapper {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+            cursor: grab;
+        }
+
+        .carousel-wrapper:active {
+            cursor: grabbing;
+        }
+
+        .carousel-slide {
+            min-width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            user-select: none;
+        }
+
+        .carousel-slide img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0, 0, 0, 0.5);
+            color: white;
+            border: none;
+            padding: 1rem;
+            cursor: pointer;
+            z-index: 10;
+            border-radius: 50%;
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s;
+        }
+
+        .carousel-btn:hover {
+            background: rgba(0, 0, 0, 0.7);
+        }
+
+        .carousel-btn-prev {
+            left: 1rem;
+        }
+
+        .carousel-btn-next {
+            right: 1rem;
+        }
+
+        .carousel-indicators {
+            position: absolute;
+            bottom: 1rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 0.5rem;
+            z-index: 10;
+        }
+
+        .carousel-indicator {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .carousel-indicator.active {
+            background: white;
+        }
+    </style>
+</head>
+<body class="bg-white">
+    <!-- Header -->
+    <header class="hero-section">
+        <div class="section" style="text-align: center;">
+            <div class="logo-text" style="justify-content: center; margin-bottom: 1.5rem;">
+                <!--div class="logo-icon">K</div-->
+                <span>MMCE</span>
+            </div>
+            <p class="subtitle">
+                A Multimodal Knowledge and Reasoning Benchmark for<br>
+                Korean Construction Engineering & Management
+            </p>
+            <div class="author-list">
+                <a target="_blank" href="https://pikaybh.github.io">Byunghee Yoo*</a><!--†</a>
+            </div>
+            <div style="margin-top: 1rem; color: #6b7280;">
+                <span style="font-weight: 600;">MMCE Team</span>
+            </div>-->
+            <div style="margin-top: 0.5rem; color: #9ca3af; font-size: 0.875rem;">
+                *Core Contributor: <a target="_blank" href="mailto:pikaybh@snu.ac.kr" style="color: #3b82f6;">pikaybh@snu.ac.kr</a><br>
+                <!--†Corresponding to: <a href="mailto:pikaybh@snu.ac.kr" style="color: #3b82f6;">pikaybh@snu.ac.kr</a>-->
+            </div>
+            <div style="display: flex; justify-content: center; gap: 0.75rem; margin-top: 2rem; flex-wrap: wrap;">
+                <a target="_blank" href="https://dcollection.snu.ac.kr/common/orgView/000000189024" class="header-btn" style="color: white; background: rgb(54, 54, 54);">
+                    <i class="fas fa-file-pdf"></i> Paper
+                </a>
+                <a target="_blank" href="https://huggingface.co/datasets/pikaybh/MMCE" class="header-btn" style="color: white; background: rgb(54, 54, 54);">
+                    🤗 MMCE
+                </a>
+                <a target="_blank" href="https://github.com/pikaybh/MMCE" class="header-btn" style="color: white; background: rgb(54, 54, 54);">
+                    <i class="fab fa-github"></i> Code
+                </a>
+                <a href="#leaderboard" class="header-btn" style="color: white; background: rgb(54, 54, 54);">
+                    <i class="fas fa-trophy"></i> Leaderboard
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Overview Image Section -->
+    <section class="section">
+        <img src="./imgs/kocem_overview.png" alt="MMCE Overview" class="overview-image">
+        <p style="text-align: center; color: #6b7280; margin-top: 1rem; font-size: 0.875rem;">
+            Overview of the MMCE dataset. MMCE presents four challenges: 1) comprehensiveness: 1000+ questions across 
+            11 construction subjects; 2) highly heterogeneous image types; 3) interleaved text and images; 
+            4) expert-level perception and reasoning rooted in deep domain knowledge.
+        </p>
+    </section>
+
+    <!-- News Section -->
+    <section class="section">
+        <h2 class="section-title">🔔 News</h2>
+        <div id="newsContainer">
+            <!-- News items will be loaded dynamically -->
+        </div>
+    </section>
+
+    <!-- Introduction -->
+    <section class="section">
+        <h2 class="section-title">Introduction</h2>
+        <p style="color: #4b5563; margin-bottom: 1.5rem; line-height: 1.8;">
+            We introduce <strong>MMCE</strong>: a new benchmark designed to evaluate multimodal models on 
+            Korean Construction Engineering & Management tasks demanding expert-level domain knowledge and 
+            deliberate reasoning. MMCE includes meticulously collected multimodal questions from construction 
+            engineering exams, textbooks, and professional materials, covering 11 core subjects including 
+            Architectural Planning, Building System, Construction Management, Drawing Interpretation, 
+            Structural Engineering, and Safety Management.
+        </p>
+        <p style="color: #4b5563; line-height: 1.8;">
+            Unlike existing benchmarks focused on general knowledge, MMCE focuses on advanced perception and 
+            reasoning with domain-specific Korean construction knowledge. Our evaluation of various state-of-the-art 
+            multimodal models highlights the substantial challenges posed by MMCE. Even the most advanced models 
+            show significant room for improvement, indicating the complexity of expert-level construction engineering tasks.
+        </p>
+        <!--img src="https://placehold.co/1200x300/f3f4f6/6b7280?text=MMCE+Performance+Tracking" alt="Performance Tracking" class="overview-image"-->
+    </section>
+
+    <!-- Overview -->
+    <section class="section">
+        <h2 class="section-title">Overview</h2>
+        <p style="color: #4b5563; margin-bottom: 1.5rem; line-height: 1.8;">
+            We introduce the Korean Construction Engineering & Management (MMCE) benchmark, 
+            a novel benchmark meticulously curated to assess the expert-level multimodal understanding 
+            capability of foundation models in the construction domain. Covering 11 subjects across 
+            the construction engineering discipline, including Architectural Planning, Building System, 
+            Construction Management, and more.
+        </p>
+        
+        <div class="carousel-container" style="margin: 2rem 0;">
+            <div class="carousel-wrapper" id="carouselWrapper">
+                <div class="carousel-slide">
+                    <img src="imgs/weak1.png" alt="Subject Example 1">
+                </div>
+                <div class="carousel-slide">
+                    <img src="imgs/weak2.png" alt="Subject Example 2">
+                </div>
+                <div class="carousel-slide">
+                    <img src="imgs/weak3.png" alt="Subject Example 3">
+                </div>
+                <div class="carousel-slide">
+                    <img src="imgs/strong1.png" alt="Subject Example 3">
+                </div>
+                <div class="carousel-slide">
+                    <img src="imgs/strong2.png" alt="Subject Example 3">
+                </div>
+            </div>
+            <button class="carousel-btn carousel-btn-prev" onclick="moveCarousel(-1)">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <button class="carousel-btn carousel-btn-next" onclick="moveCarousel(1)">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+            <div class="carousel-indicators" id="carouselIndicators"></div>
+        </div>
+        
+        <p style="color: #4b5563; margin-top: 1.5rem; line-height: 1.8;">
+            MMCE is designed to measure three essential skills in LMMs: perception, knowledge, and reasoning. 
+            Our aim is to evaluate how well these models can not only perceive and understand information across 
+            different modalities but also apply reasoning with subject-specific knowledge to derive the solution.
+        </p>
+        <p style="color: #4b5563; margin-top: 1.5rem; line-height: 1.8;">
+            Our MMCE benchmark introduces key challenges to multimodal foundation models. Among these, 
+            we particularly highlight the challenge stemming from the requirement for both expert-level visual 
+            perceptual abilities and deliberate reasoning with subject-specific knowledge in Korean construction domain.
+        </p>
+    </section>
+
+    <!-- Comparisons -->
+    <section class="section">
+        <h2 class="section-title">Comparisons with Existing Benchmarks</h2>
+        <p style="color: #4b5563; margin-bottom: 1.5rem; line-height: 1.8;">
+            To further distinguish the difference between MMCE and other existing benchmarks, 
+            we elaborate the benchmark details. From the breadth perspective, prior benchmarks are heavily 
+            focused on general knowledge and common sense. The covered image format is also limited. 
+            Our benchmark aims to cover expert-level construction knowledge with various image formats 
+            including technical drawings, blueprints, diagrams, charts, and photographs.
+        </p>
+        <img src="imgs/comparison_chart.png" alt="Comparison" class="overview-image">
+        <p style="text-align: center; color: #6b7280; margin-top: 1rem; font-size: 0.875rem;">
+            Sampled MMCE examples from each subject. The questions and images need expert-level knowledge to understand and reason.
+        </p>
+    </section>
+
+    <!-- Statistics -->
+    <section class="section">
+        <h2 class="section-title">Statistics</h2>
+        <!--div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-bottom: 2rem;">
+            <img src="https://placehold.co/400x300/f9fafb/6b7280?text=Key+Statistics" alt="Statistics" style="width: 100%; border-radius: 8px; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);">
+            <img src="https://placehold.co/400x300/f9fafb/6b7280?text=Image+Type+Distribution" alt="Image Types" style="width: 100%; border-radius: 8px; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);">
+        </div-->
+        <img src="imgs/kocem_static.png" alt="Subject Distribution" class="overview-image">
+        <p style="text-align: center; color: #6b7280; margin-top: 1rem; font-size: 0.875rem;">
+            Sampled MMCE examples from each subject. The questions and images need expert-level knowledge to understand and reason.
+        </p>
+    </section>
+
+    <!-- Experiment Results Header -->
+    <section class="section" style="border-top: 2px solid #e5e7eb; padding-top: 3rem;">
+        <h1 style="font-size: 2.5rem; font-weight: 700; color: #1f2937; margin-bottom: 2rem;">Experiment Results</h1>
+    </section>
+
+    <!-- Leaderboard -->
+    <section class="section" id="leaderboard">
+        <h2 class="section-title">Leaderboard</h2>
+        <p style="color: #4b5563; margin-bottom: 1.5rem; line-height: 1.8;">
+            We evaluate various models including LLMs and LMMs. In each type, we consider both closed- and 
+            open-source models. Our evaluation is conducted under a zero-shot setting to assess the capability 
+            of models to generate accurate answers without fine-tuning or few-shot demonstrations on our benchmark.
+        </p>
+        
+        <div style="display: flex; gap: 1rem; margin-bottom: 1.5rem; flex-wrap: wrap;">
+            <button id="btnOverall" class="btn" style="background: #eff6ff; color: #1e40af; border-color: #3b82f6;">Overall</button>
+            <button id="btnVal" class="btn">Val</button>
+            <button id="btnTest" class="btn">Test</button>
+        </div>
+        
+        <p style="color: #9ca3af; font-size: 0.875rem; margin-bottom: 1rem;">
+            Last updated: <span id="lastUpdate">12/10/2024</span>
+        </p>
+        
+        <div class="table-wrapper">
+            <table id="leaderboardTable">
+                <thead>
+                    <tr>
+                        <th style="width: 3rem;"></th>
+                        <th>
+                            Model
+                            <span class="tooltip-icon">
+                                <i class="fas fa-question-circle"></i>
+                                <span class="tooltip-text">The name of the language model being evaluated</span>
+                            </span>
+                        </th>
+                        <th style="text-align: center;">
+                            Size
+                            <span class="tooltip-icon">
+                                <i class="fas fa-question-circle"></i>
+                                <span class="tooltip-text">Number of parameters in the model (e.g., 7B, 13B, 70B)</span>
+                            </span>
+                        </th>
+                        <th style="text-align: center;">
+                            Date
+                            <span class="tooltip-icon">
+                                <i class="fas fa-question-circle"></i>
+                                <span class="tooltip-text">Release date of the model</span>
+                            </span>
+                        </th>
+                        <th style="text-align: center;">
+                            Modality
+                            <span class="tooltip-icon">
+                                <i class="fas fa-question-circle"></i>
+                                <span class="tooltip-text">Type of input the model can process (text-only or multimodal)</span>
+                            </span>
+                        </th>
+                        <th style="text-align: center;">
+                            Score
+                            <span class="tooltip-icon">
+                                <i class="fas fa-question-circle"></i>
+                                <span class="tooltip-text">Accuracy score on the MMCE benchmark (0-100%)</span>
+                            </span>
+                        </th>
+                        <th style="text-align: center;">
+                            License
+                            <span class="tooltip-icon">
+                                <i class="fas fa-question-circle"></i>
+                                <span class="tooltip-text">Model availability: open-source or proprietary</span>
+                            </span>
+                        </th>
+                    </tr>
+                </thead>
+                <tbody id="leaderboardBody">
+                    <!-- Data will be inserted here by JavaScript -->
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- Different Subject Performance -->
+    <section class="section">
+        <h2 class="section-title">Different Subjects</h2>
+        <p style="color: #4b5563; margin-bottom: 1.5rem; line-height: 1.8;">
+            We compare the performance of various models across different construction engineering subjects. 
+            Across all subjects, Gemini 2.5 Pro consistently outperforms the other models by a significant margin. 
+            Open-source models demonstrate relatively strong performance in categories like Materials and Safety Management, 
+            which are more frequently seen during training. However, for specialized subjects like Drawing Interpretation 
+            and Domain Reasoning, all models obtain lower scores.
+        </p>
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Model</th>
+                        <th style="text-align: center;">Arch. Planning</th>
+                        <th style="text-align: center;">Building Sys.</th>
+                        <th style="text-align: center;">Const. Mgmt.</th>
+                        <th style="text-align: center;">Drawing Int.</th>
+                        <th style="text-align: center;">Struct. Eng.</th>
+                        <th style="text-align: center;">Overall</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Gemini 2.5 Pro</strong></td>
+                        <td style="text-align: center;">84.2</td>
+                        <td style="text-align: center;">91.0</td>
+                        <td style="text-align: center;">83.7</td>
+                        <td style="text-align: center;">70.6</td>
+                        <td style="text-align: center;">87.8</td>
+                        <td style="text-align: center;"><strong>86.5</strong></td>
+                    </tr>
+                    <tr>
+                        <td><strong>GPT-5</strong></td>
+                        <td style="text-align: center;">85.2</td>
+                        <td style="text-align: center;">89.8</td>
+                        <td style="text-align: center;">82.0</td>
+                        <td style="text-align: center;">67.9</td>
+                        <td style="text-align: center;">86.0</td>
+                        <td style="text-align: center;"><strong>82.5</strong></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Claude Opus 4.1</strong></td>
+                        <td style="text-align: center;">79.8</td>
+                        <td style="text-align: center;">83.6</td>
+                        <td style="text-align: center;">80.7</td>
+                        <td style="text-align: center;">52.2</td>
+                        <td style="text-align: center;">73.0</td>
+                        <td style="text-align: center;"><strong>78.4</strong></td>
+                    </tr>
+                    <tr>
+                        <td>gpt-oss-120b</td>
+                        <td style="text-align: center;">72.1</td>
+                        <td style="text-align: center;">72.5</td>
+                        <td style="text-align: center;">70.8</td>
+                        <td style="text-align: center;">37.3</td>
+                        <td style="text-align: center;">54.8</td>
+                        <td style="text-align: center;">68.3</td>
+                    </tr>
+                    <tr>
+                        <td>llama4-scout</td>
+                        <td style="text-align: center;">59.0</td>
+                        <td style="text-align: center;">61.3</td>
+                        <td style="text-align: center;">59.8</td>
+                        <td style="text-align: center;">32.8</td>
+                        <td style="text-align: center;">52.7</td>
+                        <td style="text-align: center;">54.4</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <p style="text-align: center; color: #6b7280; margin-top: 1rem; font-size: 0.875rem;">
+            Selected models' performance on different construction engineering subjects.
+        </p>
+    </section>
+
+    <!-- Error Analysis -->
+    <section class="section">
+        <h2 class="section-title">Error Analysis</h2>
+        <p style="color: #4b5563; margin-bottom: 1.5rem; line-height: 1.8;">
+            We delve into the analysis of errors by Gemini 2.5 Pro, a pivotal aspect for understanding its operational 
+            capabilities and limitations. This analysis serves not only to identify the model's current shortcomings 
+            but also to guide future enhancements in its design and training. We meticulously examine 50 randomly 
+            sampled error instances from Gemini 2.5 Pro's predictions.
+        </p>
+        <img src="imgs/error_dist.png" alt="Error Distribution">
+        <p style="text-align: center; color: #6b7280; font-size: 0.875rem;">
+            Error distribution over 50 annotated Gemini 2.5 Pro errors.
+        </p>
+    </section>
+
+    <!-- Citation -->
+    <section class="section">
+        <h2 class="section-title">BibTeX</h2>
+        <div class="bg-gray-800 text-gray-200 p-4 md:p-6 rounded-lg overflow-x-auto">
+            <pre class="text-xs md:text-sm font-mono whitespace-pre"><code><span class="text-blue-400">@mastersthesis</span>{<span class="text-cyan-400">dcollection</span>,
+  <span class="text-orange-500">title</span>={MMCE: A Multimodal Knowledge and Reasoning Benchmark for Korean Construction Engineering & Management},
+  <span class="text-orange-500">author</span>={Yoo, Byunghee},
+  <span class="text-orange-500">school</span>={Seoul National University},
+  <span class="text-orange-500">year</span>={2024}
+}</code></pre>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer style="background: #f9fafb; border-top: 1px solid #e5e7eb; padding: 2rem 0; margin-top: 4rem;">
+        <div class="section" style="text-align: center; padding-top: 0; padding-bottom: 0;">
+            <p style="color: #6b7280; font-size: 0.875rem;">
+                This website is adapted from <a href="https://nerfies.github.io/" style="color: #3b82f6; text-decoration: none;">Nerfies</a> 
+                and <a href="https://mmmu-benchmark.github.io/" style="color: #3b82f6; text-decoration: none;">MMMU</a>, 
+                licensed under a <a href="http://creativecommons.org/licenses/by-sa/4.0/" style="color: #3b82f6; text-decoration: none;">Creative Commons Attribution-ShareAlike 4.0 International License</a>.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Fetch and display news data
+        async function fetchNewsData() {
+            try {
+                const response = await fetch('https://pikaybh.github.io/MMCE/news.json');
+                const newsData = await response.json();
+                displayNews(newsData);
+            } catch (error) {
+                console.error('Error fetching news data:', error);
+                document.getElementById('newsContainer').innerHTML = 
+                    '<div style="text-align: center; padding: 2rem; color: #9ca3af;">Failed to load news</div>';
+            }
+        }
+
+        function displayNews(newsData) {
+            const newsContainer = document.getElementById('newsContainer');
+            newsContainer.innerHTML = newsData.map(news => `
+                <div class="news-item">
+                    <span class="news-badge">${news.badge} [${news.date}]</span> 
+                    <span style="margin-left: 0.5rem;">${news.content}</span>
+                </div>
+            `).join('');
+        }
+
+        // Fetch and display leaderboard data
+        let leaderboardData = [];
+        let currentView = 'Overall';
+
+        async function fetchLeaderboardData() {
+            try {
+                const response = await fetch('https://pikaybh.github.io/MMCE/data.json');
+                leaderboardData = await response.json();
+                updateLeaderboard('Overall');
+            } catch (error) {
+                console.error('Error fetching leaderboard data:', error);
+                document.getElementById('leaderboardBody').innerHTML = 
+                    '<tr><td colspan="7" style="text-align: center; padding: 2rem; color: #9ca3af;">Failed to load leaderboard data</td></tr>';
+            }
+        }
+
+        function updateLeaderboard(scoreType) {
+            currentView = scoreType;
+            
+            // Update button styles
+            const btnOverall = document.getElementById('btnOverall');
+            const btnVal = document.getElementById('btnVal');
+            const btnTest = document.getElementById('btnTest');
+            
+            btnOverall.style.cssText = scoreType === 'Overall' 
+                ? 'background: #eff6ff; color: #1e40af; border-color: #3b82f6;'
+                : '';
+            btnVal.style.cssText = scoreType === 'Val' 
+                ? 'background: #eff6ff; color: #1e40af; border-color: #3b82f6;'
+                : '';
+            btnTest.style.cssText = scoreType === 'Test' 
+                ? 'background: #eff6ff; color: #1e40af; border-color: #3b82f6;'
+                : '';
+
+            // Sort data by the selected score type
+            const sortedData = [...leaderboardData].sort((a, b) => b[scoreType] - a[scoreType]);
+
+            // Generate table rows
+            const tbody = document.getElementById('leaderboardBody');
+            tbody.innerHTML = sortedData.map((model, index) => {
+                const rowBg = index === 0 ? 'background: #fffbeb;' : index === 1 ? 'background: #f3f4f6;' : index === 2 ? 'background: #fef3c7;' : '';
+                const modalityClass = model.Modality === 'multimodal' ? 'badge-multimodal' : 'badge-text';
+                const licenseClass = model.License === 'open-source' ? 'badge-open' : model.License === 'proprietary' ? 'badge-prop' : '';
+                
+                return `
+                    <tr style="${rowBg}">
+                        <td style="font-weight: 600; color: #374151;">${index + 1}</td>
+                        <td style="font-weight: 500;">${model.Name}</td>
+                        <td style="text-align: center; color: #6b7280;">${model.Size}</td>
+                        <td style="text-align: center; color: #6b7280;">${model.Date}</td>
+                        <td style="text-align: center;">
+                            <span class="badge ${modalityClass}">${model.Modality}</span>
+                        </td>
+                        <td style="text-align: center; font-weight: 600; font-size: 1rem;">${model[scoreType].toFixed(1)}</td>
+                        <td style="text-align: center;">
+                            <span class="badge ${licenseClass}">${model.License}</span>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        // Event listeners
+        document.getElementById('btnOverall').addEventListener('click', () => updateLeaderboard('Overall'));
+        document.getElementById('btnVal').addEventListener('click', () => updateLeaderboard('Val'));
+        document.getElementById('btnTest').addEventListener('click', () => updateLeaderboard('Test'));
+
+        // Carousel functionality
+        let currentSlide = 0;
+        const carousel = document.getElementById('carouselWrapper');
+        const slides = carousel.querySelectorAll('.carousel-slide');
+        const totalSlides = slides.length;
+        
+        // Drag functionality variables
+        let isDragging = false;
+        let startPos = 0;
+        let currentTranslate = 0;
+        let prevTranslate = 0;
+        let animationID = 0;
+
+        function initCarousel() {
+            const indicatorsContainer = document.getElementById('carouselIndicators');
+            for (let i = 0; i < totalSlides; i++) {
+                const indicator = document.createElement('div');
+                indicator.className = 'carousel-indicator' + (i === 0 ? ' active' : '');
+                indicator.onclick = () => goToSlide(i);
+                indicatorsContainer.appendChild(indicator);
+            }
+            
+            // Add drag event listeners
+            carousel.addEventListener('mousedown', dragStart);
+            carousel.addEventListener('touchstart', dragStart);
+            carousel.addEventListener('mouseup', dragEnd);
+            carousel.addEventListener('touchend', dragEnd);
+            carousel.addEventListener('mouseleave', dragEnd);
+            carousel.addEventListener('mousemove', drag);
+            carousel.addEventListener('touchmove', drag);
+            
+            // Prevent default drag behavior on images
+            slides.forEach(slide => {
+                const img = slide.querySelector('img');
+                if (img) {
+                    img.addEventListener('dragstart', (e) => e.preventDefault());
+                }
+            });
+        }
+
+        function dragStart(event) {
+            if (event.type === 'touchstart') {
+                startPos = event.touches[0].clientX;
+            } else {
+                startPos = event.clientX;
+                carousel.style.cursor = 'grabbing';
+            }
+            isDragging = true;
+            animationID = requestAnimationFrame(animation);
+            carousel.style.transition = 'none';
+        }
+
+        function drag(event) {
+            if (!isDragging) return;
+            
+            const currentPosition = event.type === 'touchmove' 
+                ? event.touches[0].clientX 
+                : event.clientX;
+            
+            currentTranslate = prevTranslate + currentPosition - startPos;
+        }
+
+        function dragEnd() {
+            if (!isDragging) return;
+            
+            isDragging = false;
+            cancelAnimationFrame(animationID);
+            carousel.style.cursor = 'grab';
+            carousel.style.transition = 'transform 0.5s ease-in-out';
+            
+            const movedBy = currentTranslate - prevTranslate;
+            
+            // Threshold for swipe (50px)
+            if (movedBy < -50 && currentSlide < totalSlides - 1) {
+                currentSlide++;
+            } else if (movedBy > 50 && currentSlide > 0) {
+                currentSlide--;
+            }
+            
+            updateCarousel();
+        }
+
+        function animation() {
+            carousel.style.transform = `translateX(${currentTranslate}px)`;
+            if (isDragging) requestAnimationFrame(animation);
+        }
+
+        function updateCarousel() {
+            currentTranslate = currentSlide * -carousel.offsetWidth;
+            prevTranslate = currentTranslate;
+            carousel.style.transform = `translateX(-${currentSlide * 100}%)`;
+            
+            // Update indicators
+            const indicators = document.querySelectorAll('.carousel-indicator');
+            indicators.forEach((indicator, index) => {
+                if (index === currentSlide) {
+                    indicator.classList.add('active');
+                } else {
+                    indicator.classList.remove('active');
+                }
+            });
+        }
+
+        function moveCarousel(direction) {
+            currentSlide += direction;
+            if (currentSlide < 0) {
+                currentSlide = totalSlides - 1;
+            } else if (currentSlide >= totalSlides) {
+                currentSlide = 0;
+            }
+            updateCarousel();
+        }
+
+        function goToSlide(index) {
+            currentSlide = index;
+            updateCarousel();
+        }
+
+        // Initialize
+        initCarousel();
+        fetchNewsData();
+        fetchLeaderboardData();
+    </script>
+</body>
+</html>
