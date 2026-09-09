@@ -344,6 +344,325 @@
         .carousel-indicator.active {
             background: white;
         }
+        /* Expandable leaderboard */
+        .leaderboard-compact-wrap {
+            position: relative;
+        }
+
+        .leaderboard-expand-btn {
+            position: absolute;
+            top: 0.45rem;
+            right: 0.55rem;
+            z-index: 40;
+            width: 2rem;
+            height: 2rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #d1d5db;
+            border-radius: 0.45rem;
+            background: rgba(255, 255, 255, 0.96);
+            color: #4b5563;
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12);
+            opacity: 0;
+            transform: translateY(-2px);
+            pointer-events: none;
+            transition: opacity 0.15s ease, transform 0.15s ease, color 0.15s ease,
+                        border-color 0.15s ease, box-shadow 0.15s ease;
+            cursor: pointer;
+        }
+
+        .leaderboard-compact-wrap:hover .leaderboard-expand-btn,
+        .leaderboard-compact-wrap:focus-within .leaderboard-expand-btn {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+
+        .leaderboard-expand-btn:hover,
+        .leaderboard-expand-btn:focus-visible {
+            color: #1d4ed8;
+            border-color: #93c5fd;
+            box-shadow: 0 2px 8px rgba(37, 99, 235, 0.18);
+            outline: none;
+        }
+
+        .leaderboard-compact-wrap #leaderboardTable thead th:last-child {
+            padding-right: 3.25rem;
+        }
+
+        .leaderboard-expanded-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 10000;
+            display: none;
+            width: 100vw;
+            height: 100vh;
+            background: #ffffff;
+            color: #111827;
+        }
+
+        .leaderboard-expanded-overlay.is-open {
+            display: block;
+        }
+
+        .expanded-leaderboard-shell {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            background: #ffffff;
+        }
+
+        .expanded-leaderboard-header {
+            flex: 0 0 auto;
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 1.5rem;
+            padding: 1.15rem 1.4rem 0.95rem;
+            border-bottom: 1px solid #e5e7eb;
+            background: #ffffff;
+        }
+
+        .expanded-leaderboard-eyebrow {
+            color: #2563eb;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            margin-bottom: 0.15rem;
+        }
+
+        .expanded-leaderboard-title {
+            margin: 0;
+            color: #111827;
+            font-size: 1.55rem;
+            line-height: 1.2;
+            font-weight: 700;
+        }
+
+        .expanded-leaderboard-subtitle {
+            margin: 0.35rem 0 0;
+            color: #6b7280;
+            font-size: 0.82rem;
+            line-height: 1.45;
+        }
+
+        .expanded-close-btn {
+            flex: 0 0 auto;
+            width: 2.35rem;
+            height: 2.35rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #d1d5db;
+            border-radius: 0.55rem;
+            background: #ffffff;
+            color: #4b5563;
+            cursor: pointer;
+            transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+        }
+
+        .expanded-close-btn:hover,
+        .expanded-close-btn:focus-visible {
+            color: #111827;
+            border-color: #9ca3af;
+            background: #f9fafb;
+            outline: none;
+        }
+
+        .expanded-leaderboard-toolbar {
+            flex: 0 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            padding: 0.75rem 1.4rem;
+            border-bottom: 1px solid #e5e7eb;
+            background: #f9fafb;
+        }
+
+        .expanded-split-controls {
+            display: inline-flex;
+            gap: 0.3rem;
+            padding: 0.2rem;
+            border: 1px solid #e5e7eb;
+            border-radius: 0.55rem;
+            background: #ffffff;
+        }
+
+        .expanded-split-btn {
+            border: none;
+            border-radius: 0.4rem;
+            background: transparent;
+            color: #6b7280;
+            padding: 0.45rem 0.72rem;
+            font-size: 0.78rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .expanded-split-btn:hover {
+            color: #1f2937;
+            background: #f3f4f6;
+        }
+
+        .expanded-split-btn.active {
+            color: #1d4ed8;
+            background: #eff6ff;
+        }
+
+        .expanded-toolbar-note {
+            color: #9ca3af;
+            font-size: 0.76rem;
+            text-align: right;
+        }
+
+        .expanded-table-scroll {
+            flex: 1 1 auto;
+            min-height: 0;
+            overflow: auto;
+            overscroll-behavior: contain;
+            background: #ffffff;
+        }
+
+        .expanded-leaderboard-table {
+            width: max-content;
+            min-width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            table-layout: fixed;
+        }
+
+        .expanded-leaderboard-table thead {
+            position: sticky;
+            top: 0;
+            z-index: 30;
+            background: #f8fafc;
+        }
+
+        .expanded-leaderboard-table th,
+        .expanded-leaderboard-table td {
+            white-space: nowrap;
+            padding: 0.62rem 0.72rem;
+            border-right: 1px solid #f1f5f9;
+            border-bottom: 1px solid #e5e7eb;
+            font-size: 0.76rem;
+            text-align: center;
+            vertical-align: middle;
+        }
+
+        .expanded-leaderboard-table thead th {
+            color: #374151;
+            background: #f8fafc;
+            font-weight: 650;
+        }
+
+        .expanded-leaderboard-table .expanded-group-row th {
+            padding-top: 0.5rem;
+            padding-bottom: 0.5rem;
+            font-size: 0.7rem;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: #64748b;
+            border-bottom: 1px solid #cbd5e1;
+        }
+
+        .expanded-leaderboard-table .group-summary { background: #f8fafc; }
+        .expanded-leaderboard-table .group-categories {
+            background: #eff6ff;
+            color: #1d4ed8;
+        }
+        .expanded-leaderboard-table .group-fields {
+            background: #f0fdf4;
+            color: #047857;
+        }
+        .expanded-leaderboard-table .category-head { background: #f8fbff; }
+        .expanded-leaderboard-table .field-head { background: #f7fdf9; }
+
+        .expanded-leaderboard-table tbody td {
+            color: #4b5563;
+            background: #ffffff;
+        }
+
+        .expanded-leaderboard-table tbody tr:hover td { background: #f8fafc; }
+        .expanded-leaderboard-table tbody tr.rank-1 td { background: #fffbeb; }
+        .expanded-leaderboard-table tbody tr.rank-2 td { background: #f8fafc; }
+        .expanded-leaderboard-table tbody tr.rank-3 td { background: #fefce8; }
+
+        .expanded-leaderboard-table tbody td:nth-child(1),
+        .expanded-leaderboard-table .expanded-sticky-rank {
+            position: sticky;
+            left: 0;
+            z-index: 18;
+            width: 3.25rem;
+            min-width: 3.25rem;
+            max-width: 3.25rem;
+        }
+
+        .expanded-leaderboard-table tbody td:nth-child(2),
+        .expanded-leaderboard-table .expanded-sticky-model {
+            position: sticky;
+            left: 3.25rem;
+            z-index: 18;
+            width: 12.5rem;
+            min-width: 12.5rem;
+            max-width: 12.5rem;
+            text-align: left;
+            box-shadow: 1px 0 0 #e5e7eb;
+        }
+
+        .expanded-leaderboard-table .expanded-sticky-rank,
+        .expanded-leaderboard-table .expanded-sticky-model {
+            z-index: 38;
+            background: #f8fafc;
+        }
+
+        .expanded-model-name {
+            color: #111827;
+            font-weight: 650;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .expanded-total-score {
+            color: #111827 !important;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .expanded-score-cell { font-variant-numeric: tabular-nums; }
+
+        .expanded-score-cell.score-top {
+            color: #1d4ed8;
+            font-weight: 650;
+            background-image: linear-gradient(rgba(239, 246, 255, 0.72), rgba(239, 246, 255, 0.72));
+        }
+
+        .expanded-muted { color: #9ca3af !important; }
+        .expanded-divider-left { border-left: 2px solid #cbd5e1 !important; }
+
+        @media (hover: none) {
+            .leaderboard-expand-btn {
+                opacity: 1;
+                transform: none;
+                pointer-events: auto;
+            }
+        }
+
+        @media (max-width: 720px) {
+            .expanded-leaderboard-header { padding: 0.9rem 1rem 0.75rem; }
+            .expanded-leaderboard-title { font-size: 1.25rem; }
+            .expanded-leaderboard-toolbar {
+                align-items: flex-start;
+                flex-direction: column;
+                padding: 0.65rem 1rem;
+            }
+            .expanded-toolbar-note { text-align: left; }
+        }
+
     </style>
 </head>
 <body class="bg-white">
@@ -534,10 +853,15 @@
         </div>
         
         <p style="color: #9ca3af; font-size: 0.875rem; margin-bottom: 1rem;">
-            Last updated: <span id="lastUpdate">09/09/2026 16:58 KST</span>
+            Last updated: <span id="lastUpdate">09/09/2026 17:24 KST</span>
         </p>
         
-        <div class="table-wrapper">
+        <div class="table-wrapper leaderboard-compact-wrap">
+            <button id="expandLeaderboardBtn" class="leaderboard-expand-btn"
+                    type="button" aria-label="Expand detailed leaderboard"
+                    title="Expand detailed leaderboard">
+                <i class="fas fa-expand-alt" aria-hidden="true"></i>
+            </button>
             <table id="leaderboardTable">
                 <thead>
                     <tr>
@@ -599,6 +923,40 @@
             </table>
         </div>
     </section>
+
+    <!-- Full-viewport detailed leaderboard -->
+    <div id="expandedLeaderboardOverlay" class="leaderboard-expanded-overlay" aria-hidden="true">
+        <div class="expanded-leaderboard-shell" role="dialog" aria-modal="true"
+             aria-labelledby="expandedLeaderboardTitle">
+            <div class="expanded-leaderboard-header">
+                <div>
+                    <div class="expanded-leaderboard-eyebrow">Detailed results</div>
+                    <h2 id="expandedLeaderboardTitle" class="expanded-leaderboard-title">MMCE Leaderboard</h2>
+                    <p class="expanded-leaderboard-subtitle">
+                        Full benchmark view with 11 category (subject) scores and 5 field (dimension) scores.
+                    </p>
+                </div>
+                <button id="closeExpandedLeaderboardBtn" class="expanded-close-btn"
+                        type="button" aria-label="Close detailed leaderboard" title="Close">
+                    <i class="fas fa-times" aria-hidden="true"></i>
+                </button>
+            </div>
+            <div class="expanded-leaderboard-toolbar">
+                <div id="expandedSplitControls" class="expanded-split-controls" aria-label="Detailed leaderboard split">
+                    <button class="expanded-split-btn active" type="button" data-split="all">Weighted All</button>
+                    <button class="expanded-split-btn" type="button" data-split="dev">Dev</button>
+                    <button class="expanded-split-btn" type="button" data-split="val">Val</button>
+                    <button class="expanded-split-btn" type="button" data-split="test">Test</button>
+                </div>
+                <div id="expandedLeaderboardNote" class="expanded-toolbar-note">
+                    Weighted All aggregates dev, val, and test by number of examples.
+                </div>
+            </div>
+            <div class="expanded-table-scroll">
+                <table id="expandedLeaderboardTable" class="expanded-leaderboard-table"></table>
+            </div>
+        </div>
+    </div>
 
     <!-- Different Subject Performance -->
     <section class="section">
@@ -742,12 +1100,23 @@
 
         // Fetch and display leaderboard data
         let leaderboardData = [];
+        let detailedLeaderboardData = null;
         let currentView = 'Overall';
+        let expandedSplit = 'all';
+        let expandedPreviousFocus = null;
 
         async function fetchLeaderboardData() {
             try {
                 const response = await fetch('https://pikaybh.github.io/MMCE/data.json');
                 leaderboardData = await response.json();
+                try {
+                    const detailResponse = await fetch('detail_data.json');
+                    if (!detailResponse.ok) throw new Error('detail_data.json HTTP ' + detailResponse.status);
+                    detailedLeaderboardData = await detailResponse.json();
+                } catch (detailError) {
+                    console.warn('Detailed leaderboard data unavailable:', detailError);
+                    detailedLeaderboardData = null;
+                }
                 updateLeaderboard('Overall');
                 initPerfChart();
             } catch (error) {
@@ -804,10 +1173,182 @@
             }).join('');
         }
 
+        function expandedScore(value) {
+            if (value === null || value === undefined || Number.isNaN(Number(value))) {
+                return '<span class="expanded-muted">—</span>';
+            }
+            const n = Number(value);
+            const cls = n >= 90 ? 'expanded-score-cell score-top' : 'expanded-score-cell';
+            return '<span class="' + cls + '">' + n.toFixed(2) + '%</span>';
+        }
+
+        function expandedMetaValue(value) {
+            if (value === null || value === undefined || value === '' || value === '-') {
+                return '<span class="expanded-muted">—</span>';
+            }
+            return String(value);
+        }
+
+        function renderExpandedLeaderboard(split) {
+            expandedSplit = split || expandedSplit;
+            const table = document.getElementById('expandedLeaderboardTable');
+            const note = document.getElementById('expandedLeaderboardNote');
+
+            document.querySelectorAll('.expanded-split-btn').forEach(function (btn) {
+                btn.classList.toggle('active', btn.dataset.split === expandedSplit);
+            });
+
+            if (!detailedLeaderboardData || !Array.isArray(detailedLeaderboardData.models)) {
+                table.innerHTML =
+                    '<tbody><tr><td style="padding:2rem;text-align:center;color:#9ca3af;">' +
+                    'Detailed leaderboard data is unavailable.</td></tr></tbody>';
+                return;
+            }
+
+            const baseByName = new Map(leaderboardData.map(function (model) {
+                return [model.Name, model];
+            }));
+            const subjects = detailedLeaderboardData.subjects || [];
+            const dimensions = detailedLeaderboardData.dimensions || [];
+
+            const rows = detailedLeaderboardData.models
+                .map(function (detail) {
+                    return {
+                        detail: detail,
+                        splitData: detail.splits && detail.splits[expandedSplit],
+                        meta: baseByName.get(detail.name) || {}
+                    };
+                })
+                .filter(function (row) { return !!row.splitData; })
+                .sort(function (a, b) {
+                    const av = a.splitData.total === null ? -Infinity : a.splitData.total;
+                    const bv = b.splitData.total === null ? -Infinity : b.splitData.total;
+                    return bv - av;
+                });
+
+            const summaryHeaders = [
+                ['Total', 'Accuracy for the selected detailed split view'],
+                ['Size', 'Number of parameters when publicly available'],
+                ['Released', 'First official public/API release date'],
+                ['Evaluated', 'MMCE evaluation date'],
+                ['Modality', 'Input modality'],
+                ['License', 'Model availability']
+            ];
+
+            const head =
+                '<thead>' +
+                    '<tr class="expanded-group-row">' +
+                        '<th class="expanded-sticky-rank" rowspan="2">#</th>' +
+                        '<th class="expanded-sticky-model" rowspan="2">Model</th>' +
+                        '<th colspan="' + summaryHeaders.length + '" class="group-summary">Summary</th>' +
+                        '<th colspan="' + subjects.length + '" class="group-categories">Categories · ' +
+                            subjects.length + ' subjects</th>' +
+                        '<th colspan="' + dimensions.length + '" class="group-fields">Fields · ' +
+                            dimensions.length + ' dimensions</th>' +
+                    '</tr>' +
+                    '<tr class="expanded-column-row">' +
+                        summaryHeaders.map(function (item) {
+                            return '<th title="' + item[1] + '">' + item[0] + '</th>';
+                        }).join('') +
+                        subjects.map(function (item, index) {
+                            return '<th class="category-head ' +
+                                (index === 0 ? 'expanded-divider-left' : '') +
+                                '" title="' + item.label + '">' + item.label + '</th>';
+                        }).join('') +
+                        dimensions.map(function (item, index) {
+                            return '<th class="field-head ' +
+                                (index === 0 ? 'expanded-divider-left' : '') +
+                                '" title="' + item.label + '">' + item.label + '</th>';
+                        }).join('') +
+                    '</tr>' +
+                '</thead>';
+
+            const body = '<tbody>' + rows.map(function (row, index) {
+                const rankClass = index < 3 ? 'rank-' + (index + 1) : '';
+                const d = row.detail;
+                const splitData = row.splitData;
+                const m = row.meta;
+                const modalityClass = m.Modality === 'multimodal' ? 'badge-multimodal' : 'badge-text';
+                const licenseClass = m.License === 'open-source' ? 'badge-open' :
+                    m.License === 'proprietary' ? 'badge-prop' : '';
+
+                return '<tr class="' + rankClass + '">' +
+                    '<td>' + (index + 1) + '</td>' +
+                    '<td><div class="expanded-model-name" title="' + d.name + '">' + d.name + '</div></td>' +
+                    '<td class="expanded-total-score">' + expandedScore(splitData.total) + '</td>' +
+                    '<td>' + expandedMetaValue(m.Size) + '</td>' +
+                    '<td>' + expandedMetaValue(m.Released) + '</td>' +
+                    '<td>' + expandedMetaValue(m.Evaluated) + '</td>' +
+                    '<td>' + (m.Modality
+                        ? '<span class="badge ' + modalityClass + '">' + m.Modality + '</span>'
+                        : '<span class="expanded-muted">—</span>') + '</td>' +
+                    '<td>' + (m.License && m.License !== '-'
+                        ? '<span class="badge ' + licenseClass + '">' + m.License + '</span>'
+                        : '<span class="expanded-muted">—</span>') + '</td>' +
+                    subjects.map(function (item, subjectIndex) {
+                        return '<td class="' +
+                            (subjectIndex === 0 ? 'expanded-divider-left ' : '') +
+                            'expanded-score-cell">' +
+                            expandedScore(splitData.subjects[item.key]) + '</td>';
+                    }).join('') +
+                    dimensions.map(function (item, dimensionIndex) {
+                        return '<td class="' +
+                            (dimensionIndex === 0 ? 'expanded-divider-left ' : '') +
+                            'expanded-score-cell">' +
+                            expandedScore(splitData.dimensions[item.key]) + '</td>';
+                    }).join('') +
+                '</tr>';
+            }).join('') + '</tbody>';
+
+            table.innerHTML = head + body;
+
+            const notes = {
+                all: 'Weighted All aggregates dev, val, and test by number of examples.',
+                dev: 'Dev split · detailed category and field accuracy.',
+                val: 'Validation split · detailed category and field accuracy.',
+                test: 'Test split · detailed category and field accuracy.'
+            };
+            note.textContent = notes[expandedSplit] || '';
+        }
+
+        function openExpandedLeaderboard() {
+            const overlay = document.getElementById('expandedLeaderboardOverlay');
+            expandedPreviousFocus = document.activeElement;
+            expandedSplit = currentView === 'Val' ? 'val' :
+                currentView === 'Test' ? 'test' : 'all';
+            renderExpandedLeaderboard(expandedSplit);
+            overlay.classList.add('is-open');
+            overlay.setAttribute('aria-hidden', 'false');
+            document.body.style.overflow = 'hidden';
+            document.getElementById('closeExpandedLeaderboardBtn').focus();
+        }
+
+        function closeExpandedLeaderboard() {
+            const overlay = document.getElementById('expandedLeaderboardOverlay');
+            overlay.classList.remove('is-open');
+            overlay.setAttribute('aria-hidden', 'true');
+            document.body.style.overflow = '';
+            if (expandedPreviousFocus && typeof expandedPreviousFocus.focus === 'function') {
+                expandedPreviousFocus.focus();
+            }
+        }
+
         // Event listeners
         document.getElementById('btnOverall').addEventListener('click', () => updateLeaderboard('Overall'));
         document.getElementById('btnVal').addEventListener('click', () => updateLeaderboard('Val'));
         document.getElementById('btnTest').addEventListener('click', () => updateLeaderboard('Test'));
+        document.getElementById('expandLeaderboardBtn').addEventListener('click', openExpandedLeaderboard);
+        document.getElementById('closeExpandedLeaderboardBtn').addEventListener('click', closeExpandedLeaderboard);
+        document.getElementById('expandedSplitControls').addEventListener('click', function (event) {
+            const btn = event.target.closest('[data-split]');
+            if (btn) renderExpandedLeaderboard(btn.dataset.split);
+        });
+        document.addEventListener('keydown', function (event) {
+            const overlay = document.getElementById('expandedLeaderboardOverlay');
+            if (event.key === 'Escape' && overlay.classList.contains('is-open')) {
+                closeExpandedLeaderboard();
+            }
+        });
 
         // ----------------------------------------------------------------- //
         // Performance scatter (release date vs MMCE Overall) with trend fits

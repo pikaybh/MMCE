@@ -1,0 +1,2033 @@
+{
+  "schema_version": 1,
+  "subjects": [
+    {
+      "key": "Architectural_Planning",
+      "label": "Architectural Planning"
+    },
+    {
+      "key": "Building_System",
+      "label": "Building System"
+    },
+    {
+      "key": "Comprehensive_Understanding",
+      "label": "Comprehensive Understanding"
+    },
+    {
+      "key": "Construction_Management",
+      "label": "Construction Management"
+    },
+    {
+      "key": "Domain_Reasoning",
+      "label": "Domain Reasoning"
+    },
+    {
+      "key": "Drawing_Interpretation",
+      "label": "Drawing Interpretation"
+    },
+    {
+      "key": "Interior",
+      "label": "Interior"
+    },
+    {
+      "key": "Materials",
+      "label": "Materials"
+    },
+    {
+      "key": "Safety_Management",
+      "label": "Safety Management"
+    },
+    {
+      "key": "Standard_Nomenclature",
+      "label": "Standard Nomenclature"
+    },
+    {
+      "key": "Structural_Engineering",
+      "label": "Structural Engineering"
+    }
+  ],
+  "dimensions": [
+    {
+      "key": "Domain-specific Terminology",
+      "label": "Domain-specific Terminology"
+    },
+    {
+      "key": "Domain-specific Knowledge",
+      "label": "Domain-specific Knowledge"
+    },
+    {
+      "key": "Expert-level Reasoning",
+      "label": "Expert-level Reasoning"
+    },
+    {
+      "key": "Drawing Interpretation",
+      "label": "Drawing Interpretation"
+    },
+    {
+      "key": "Exper-level Comprehension",
+      "label": "Expert-level Comprehension"
+    }
+  ],
+  "models": [
+    {
+      "model_id": "gpt-6-astra",
+      "name": "GPT-6 Astra",
+      "splits": {
+        "dev": {
+          "total": 92.0,
+          "subjects": {
+            "Architectural_Planning": 66.67,
+            "Building_System": 100.0,
+            "Comprehensive_Understanding": 100.0,
+            "Construction_Management": 100.0,
+            "Domain_Reasoning": 66.67,
+            "Drawing_Interpretation": 80.0,
+            "Interior": 83.33,
+            "Materials": 100.0,
+            "Safety_Management": 100.0,
+            "Standard_Nomenclature": 100.0,
+            "Structural_Engineering": 100.0
+          },
+          "dimensions": {
+            "Domain-specific Terminology": 100.0,
+            "Domain-specific Knowledge": 93.94,
+            "Expert-level Reasoning": 66.67,
+            "Drawing Interpretation": 80.0,
+            "Exper-level Comprehension": 100.0
+          }
+        },
+        "test": {
+          "total": 92.69,
+          "subjects": {
+            "Architectural_Planning": 92.84,
+            "Building_System": 93.46,
+            "Comprehensive_Understanding": 84.47,
+            "Construction_Management": 90.16,
+            "Domain_Reasoning": 90.98,
+            "Drawing_Interpretation": 80.14,
+            "Interior": 91.04,
+            "Materials": 96.31,
+            "Safety_Management": 91.76,
+            "Standard_Nomenclature": 100.0,
+            "Structural_Engineering": 94.44
+          },
+          "dimensions": {
+            "Domain-specific Terminology": 100.0,
+            "Domain-specific Knowledge": 92.78,
+            "Expert-level Reasoning": 90.98,
+            "Drawing Interpretation": 80.14,
+            "Exper-level Comprehension": 84.47
+          }
+        },
+        "val": {
+          "total": 91.36,
+          "subjects": {
+            "Architectural_Planning": 97.56,
+            "Building_System": 97.96,
+            "Comprehensive_Understanding": 82.8,
+            "Construction_Management": 94.12,
+            "Domain_Reasoning": 90.0,
+            "Drawing_Interpretation": 44.44,
+            "Interior": 100.0,
+            "Materials": 93.02,
+            "Safety_Management": 95.12,
+            "Standard_Nomenclature": 100.0,
+            "Structural_Engineering": 94.12
+          },
+          "dimensions": {
+            "Domain-specific Terminology": 100.0,
+            "Domain-specific Knowledge": 96.18,
+            "Expert-level Reasoning": 90.0,
+            "Drawing Interpretation": 44.44,
+            "Exper-level Comprehension": 82.8
+          }
+        },
+        "all": {
+          "total": 92.53,
+          "subjects": {
+            "Architectural_Planning": 93.07,
+            "Building_System": 94.06,
+            "Comprehensive_Understanding": 83.85,
+            "Construction_Management": 90.51,
+            "Domain_Reasoning": 90.67,
+            "Drawing_Interpretation": 78.06,
+            "Interior": 91.93,
+            "Materials": 96.07,
+            "Safety_Management": 92.16,
+            "Standard_Nomenclature": 100.0,
+            "Structural_Engineering": 94.44
+          },
+          "dimensions": {
+            "Domain-specific Terminology": 100.0,
+            "Domain-specific Knowledge": 93.11,
+            "Expert-level Reasoning": 90.67,
+            "Drawing Interpretation": 78.06,
+            "Exper-level Comprehension": 83.85
+          }
+        }
+      }
+    },
+    {
+      "model_id": "gemini-3-pro-preview",
+      "name": "Gemini 3.0 Pro (Preview)",
+      "splits": {
+        "dev": {
+          "total": 92.0,
+          "subjects": {
+            "Architectural_Planning": 66.67,
+            "Building_System": 100.0,
+            "Comprehensive_Understanding": 100.0,
+            "Construction_Management": 100.0,
+            "Domain_Reasoning": 100.0,
+            "Drawing_Interpretation": 60.0,
+            "Interior": 100.0,
+            "Materials": 87.5,
+            "Safety_Management": 100.0,
+            "Standard_Nomenclature": 100.0,
+            "Structural_Engineering": 100.0
+          },
+          "dimensions": {
+            "Domain-specific Terminology": 100.0,
+            "Domain-specific Knowledge": 93.94,
+            "Expert-level Reasoning": 100.0,
+            "Drawing Interpretation": 60.0,
+            "Exper-level Comprehension": 100.0
+          }
+        },
+        "test": {
+          "total": 88.44,
+          "subjects": {
+            "Architectural_Planning": 87.64,
+            "Building_System": 91.55,
+            "Comprehensive_Understanding": 74.53,
+            "Construction_Management": 86.89,
+            "Domain_Reasoning": 86.27,
+            "Drawing_Interpretation": 72.34,
+            "Interior": 81.51,
+            "Materials": 91.65,
+            "Safety_Management": 89.89,
+            "Standard_Nomenclature": 100.0,
+            "Structural_Engineering": 89.77
+          },
+          "dimensions": {
+            "Domain-specific Terminology": 100.0,
+            "Domain-specific Knowledge": 88.38,
+            "Expert-level Reasoning": 86.27,
+            "Drawing Interpretation": 72.34,
+            "Exper-level Comprehension": 74.53
+          }
+        },
+        "val": {
+          "total": 82.91,
+          "subjects": {
+            "Architectural_Planning": 90.24,
+            "Building_System": 91.84,
+            "Comprehensive_Understanding": 71.34,
+            "Construction_Management": 79.41,
+            "Domain_Reasoning": 70.0,
+            "Drawing_Interpretation": 44.44,
+            "Interior": 84.78,
+            "Materials": 90.7,
+            "Safety_Management": 92.68,
+            "Standard_Nomenclature": 100.0,
+            "Structural_Engineering": 85.29
+          },
+          "dimensions": {
+            "Domain-specific Terminology": 100.0,
+            "Domain-specific Knowledge": 88.19,
+            "Expert-level Reasoning": 70.0,
+            "Drawing Interpretation": 44.44,
+            "Exper-level Comprehension": 71.34
+          }
+        },
+        "all": {
+          "total": 87.83,
+          "subjects": {
+            "Architectural_Planning": 87.72,
+            "Building_System": 91.69,
+            "Comprehensive_Understanding": 73.29,
+            "Construction_Management": 86.53,
+            "Domain_Reasoning": 85.82,
+            "Drawing_Interpretation": 70.32,
+            "Interior": 82.15,
+            "Materials": 91.48,
+            "Safety_Management": 90.26,
+            "Standard_Nomenclature": 100.0,
+            "Structural_Engineering": 89.42
+          },
+          "dimensions": {
+            "Domain-specific Terminology": 100.0,
+            "Domain-specific Knowledge": 88.43,
+            "Expert-level Reasoning": 85.82,
+            "Drawing Interpretation": 70.32,
+            "Exper-level Comprehension": 73.29
+          }
+        }
+      }
+    },
+    {
+      "model_id": "gemini-2.5-pro",
+      "name": "Gemini 2.5 Pro",
+      "splits": {
+        "dev": {
+          "total": 89.36,
+          "subjects": {
+            "Architectural_Planning": 66.67,
+            "Building_System": 100.0,
+            "Comprehensive_Understanding": 100.0,
+            "Construction_Management": 100.0,
+            "Domain_Reasoning": 100.0,
+            "Drawing_Interpretation": 66.67,
+            "Interior": 83.33,
+            "Materials": 100.0,
+            "Safety_Management": 100.0,
+            "Standard_Nomenclature": 80.0,
+            "Structural_Engineering": 50.0
+          },
+          "dimensions": {
+            "Domain-specific Terminology": 80.0,
+            "Domain-specific Knowledge": 90.91,
+            "Expert-level Reasoning": 100.0,
+            "Drawing Interpretation": 66.67,
+            "Exper-level Comprehension": 100.0
+          }
+        },
+        "test": {
+          "total": 86.57,
+          "subjects": {
+            "Architectural_Planning": 83.95,
+            "Building_System": 90.74,
+            "Comprehensive_Understanding": 73.91,
+            "Construction_Management": 83.2,
+            "Domain_Reasoning": 80.0,
+            "Drawing_Interpretation": 71.63,
+            "Interior": 81.23,
+            "Materials": 93.37,
+            "Safety_Management": 86.44,
+            "Standard_Nomenclature": 99.78,
+            "Structural_Engineering": 87.72
+          },
+          "dimensions": {
+            "Domain-specific Terminology": 99.78,
+            "Domain-specific Knowledge": 86.53,
+            "Expert-level Reasoning": 80.0,
+            "Drawing Interpretation": 71.63,
+            "Exper-level Comprehension": 73.91
+          }
+        },
+        "val": {
+          "total": 85.46,
+          "subjects": {
+            "Architectural_Planning": 87.8,
+            "Building_System": 91.84,
+            "Comprehensive_Understanding": 73.89,
+            "Construction_Management": 88.24,
+            "Domain_Reasoning": 80.0,
+            "Drawing_Interpretation": 55.56,
+            "Interior": 89.13,
+            "Materials": 93.02,
+            "Safety_Management": 92.68,
+            "Standard_Nomenclature": 100.0,
+            "Structural_Engineering": 91.18
+          },
+          "dimensions": {
+            "Domain-specific Terminology": 100.0,
+            "Domain-specific Knowledge": 90.62,
+            "Expert-level Reasoning": 80.0,
+            "Drawing Interpretation": 55.56,
+            "Exper-level Comprehension": 73.89
+          }
+        },
+        "all": {
+          "total": 86.47,
+          "subjects": {
+            "Architectural_Planning": 84.16,
+            "Building_System": 90.97,
+            "Comprehensive_Understanding": 74.14,
+            "Construction_Management": 83.68,
+            "Domain_Reasoning": 80.22,
+            "Drawing_Interpretation": 70.59,
+            "Interior": 82.15,
+            "Materials": 93.45,
+            "Safety_Management": 87.17,
+            "Standard_Nomenclature": 99.6,
+            "Structural_Engineering": 87.83
+          },
+          "dimensions": {
+            "Domain-specific Terminology": 99.6,
+            "Domain-specific Knowledge": 86.95,
+            "Expert-level Reasoning": 80.22,
+            "Drawing Interpretation": 70.59,
+            "Exper-level Comprehension": 74.14
+          }
+        }
+      }
+    },
+    {
+      "model_id": "gpt-5",
+      "name": "GPT-5",
+      "splits": {
+        "dev": {
+          "total": 87.23,
+          "subjects": {
+            "Architectural_Planning": 33.33,
+            "Building_System": 100.0,
+            "Comprehensive_Understanding": 66.67,
+            "Construction_Management": 100.0,
+            "Domain_Reasoning": 66.67,
+            "Drawing_Interpretation": 66.67,
+            "Interior": 83.33,
+            "Materials": 100.0,
+            "Safety_Management": 100.0,
+            "Standard_Nomenclature": 100.0,
+            "Structural_Engineering": 100.0
+          },
+          "dimensions": {
+            "Domain-specific Terminology": 100.0,
+            "Domain-specific Knowledge": 90.91,
+            "Expert-level Reasoning": 66.67,
+            "Drawing Interpretation": 66.67,
+            "Exper-level Comprehension": 66.67
+          }
+        },
+        "test": {
+          "total": 83.28,
+          "subjects": {
+            "Architectural_Planning": 85.47,
+            "Building_System": 89.1,
+            "Comprehensive_Understanding": 51.55,
+            "Construction_Management": 81.76,
+            "Domain_Reasoning": 75.69,
+            "Drawing_Interpretation": 68.85,
+            "Interior": 68.63,
+            "Materials": 91.4,
+            "Safety_Management": 82.71,
+            "Standard_Nomenclature": 100.0,
+            "Structural_Engineering": 86.26
+          },
+          "dimensions": {
+            "Domain-specific Terminology": 100.0,
+            "Domain-specific Knowledge": 83.74,
+            "Expert-level Reasoning": 75.69,
+            "Drawing Interpretation": 68.85,
+            "Exper-level Comprehension": 51.55
+          }
+        },
+        "val": {
+          "total": 76.23,
+          "subjects": {
+            "Architectural_Planning": 85.37,
+            "Building_System": 93.88,
+            "Comprehensive_Understanding": 52.87,
+            "Construction_Management": 82.35,
+            "Domain_Reasoning": 70.0,
+            "Drawing_Interpretation": 55.56,
+            "Interior": 80.43,
+            "Materials": 90.7,
+            "Safety_Management": 85.37,
+            "Standard_Nomenclature": 100.0,
+            "Structural_Engineering": 82.35
+          },
+          "dimensions": {
+            "Domain-specific Terminology": 100.0,
+            "Domain-specific Knowledge": 86.11,
+            "Expert-level Reasoning": 70.0,
+            "Drawing Interpretation": 55.56,
+            "Exper-level Comprehension": 52.87
+          }
+        },
+        "all": {
+          "total": 82.5,
+          "subjects": {
+            "Architectural_Planning": 85.15,
+            "Building_System": 89.79,
+            "Comprehensive_Understanding": 52.34,
+            "Construction_Management": 81.97,
+            "Domain_Reasoning": 75.37,
+            "Drawing_Interpretation": 67.91,
+            "Interior": 70.17,
+            "Materials": 91.48,
+            "Safety_Management": 83.14,
+            "Standard_Nomenclature": 100.0,
+            "Structural_Engineering": 85.98
+          },
+          "dimensions": {
+            "Domain-specific Terminology": 100.0,
+            "Domain-specific Knowledge": 84.03,
+            "Expert-level Reasoning": 75.37,
+            "Drawing Interpretation": 67.91,
+            "Exper-level Comprehension": 52.34
+          }
+        }
+      }
+    },
+    {
+      "model_id": "claude-opus-4-1",
+      "name": "Claude Opus 4.1",
+      "splits": {
+        "dev": {
+          "total": 87.23,
+          "subjects": {
+            "Architectural_Planning": 66.67,
+            "Building_System": 80.0,
+            "Comprehensive_Understanding": 100.0,
+            "Construction_Management": 100.0,
+            "Domain_Reasoning": 66.67,
+            "Drawing_Interpretation": 66.67,
+            "Interior": 83.33,
+            "Materials": 100.0,
+            "Safety_Management": 75.0,
+            "Standard_Nomenclature": 100.0,
+            "Structural_Engineering": 100.0
+          },
+          "dimensions": {
+            "Domain-specific Terminology": 100.0,
+            "Domain-specific Knowledge": 87.88,
+            "Expert-level Reasoning": 66.67,
+            "Drawing Interpretation": 66.67,
+            "Exper-level Comprehension": 100.0
+          }
+        },
+        "test": {
+          "total": 78.76,
+          "subjects": {
+            "Architectural_Planning": 79.83,
+            "Building_System": 83.65,
+            "Comprehensive_Understanding": 52.8,
+            "Construction_Management": 79.92,
+            "Domain_Reasoning": 63.14,
+            "Drawing_Interpretation": 52.46,
+            "Interior": 71.43,
+            "Materials": 88.21,
+            "Safety_Management": 80.32,
+            "Standard_Nomenclature": 98.44,
+            "Structural_Engineering": 72.51
+          },
+          "dimensions": {
+            "Domain-specific Terminology": 98.44,
+            "Domain-specific Knowledge": 79.66,
+            "Expert-level Reasoning": 63.14,
+            "Drawing Interpretation": 52.46,
+            "Exper-level Comprehension": 52.8
+          }
+        },
+        "val": {
+          "total": 74.46,
+          "subjects": {
+            "Architectural_Planning": 80.49,
+            "Building_System": 83.67,
+            "Comprehensive_Understanding": 58.6,
+            "Construction_Management": 88.24,
+            "Domain_Reasoning": 50.0,
+            "Drawing_Interpretation": 44.44,
+            "Interior": 65.22,
+            "Materials": 95.35,
+            "Safety_Management": 87.8,
+            "Standard_Nomenclature": 91.11,
+            "Structural_Engineering": 76.47
+          },
+          "dimensions": {
+            "Domain-specific Terminology": 91.11,
+            "Domain-specific Knowledge": 82.29,
+            "Expert-level Reasoning": 50.0,
+            "Drawing Interpretation": 44.44,
+            "Exper-level Comprehension": 58.6
+          }
+        },
+        "all": {
+          "total": 78.35,
+          "subjects": {
+            "Architectural_Planning": 79.8,
+            "Building_System": 83.61,
+            "Comprehensive_Understanding": 56.07,
+            "Construction_Management": 80.65,
+            "Domain_Reasoning": 62.69,
+            "Drawing_Interpretation": 52.24,
+            "Interior": 70.9,
+            "Materials": 89.08,
+            "Safety_Management": 81.0,
+            "Standard_Nomenclature": 97.8,
+            "Structural_Engineering": 73.02
+          },
+          "dimensions": {
+            "Domain-specific Terminology": 97.8,
+            "Domain-specific Knowledge": 79.99,
+            "Expert-level Reasoning": 62.69,
+            "Drawing Interpretation": 52.24,
+            "Exper-level Comprehension": 56.07
+          }
+        }
+      }
+    },
+    {
+      "model_id": "claude-sonnet-4-0",
+      "name": "Claude Sonnet 4",
+      "splits": {
+        "dev": {
+          "total": 87.23,
+          "subjects": {
+            "Architectural_Planning": 66.67,
+            "Building_System": 80.0,
+            "Comprehensive_Understanding": 100.0,
+            "Construction_Management": 100.0,
+            "Domain_Reasoning": 66.67,
+            "Drawing_Interpretation": 33.33,
+            "Interior": 83.33,
+            "Materials": 100.0,
+            "Safety_Management": 100.0,
+            "Standard_Nomenclature": 100.0,
+            "Structural_Engineering": 100.0
+          },
+          "dimensions": {
+            "Domain-specific Terminology": 100.0,
+            "Domain-specific Knowledge": 90.91,
+            "Expert-level Reasoning": 66.67,
+            "Drawing Interpretation": 33.33,
+            "Exper-level Comprehension": 100.0
+          }
+        },
+        "test": {
+          "total": 76.44,
+          "subjects": {
+            "Architectural_Planning": 79.39,
+            "Building_System": 82.02,
+            "Comprehensive_Understanding": 61.49,
+            "Construction_Management": 77.46,
+            "Domain_Reasoning": 66.27,
+            "Drawing_Interpretation": 53.28,
+            "Interior": 63.31,
+            "Materials": 87.96,
+            "Safety_Management": 75.8,
+            "Standard_Nomenclature": 91.78,
+            "Structural_Engineering": 68.42
+          },
+          "dimensions": {
+            "Domain-specific Terminology": 91.78,
+            "Domain-specific Knowledge": 76.77,
+            "Expert-level Reasoning": 66.27,
+            "Drawing Interpretation": 53.28,
+            "Exper-level Comprehension": 61.49
+          }
+        },
+        "val": {
+          "total": 75.05,
+          "subjects": {
+            "Architectural_Planning": 82.93,
+            "Building_System": 81.63,
+            "Comprehensive_Understanding": 64.33,
+            "Construction_Management": 82.35,
+            "Domain_Reasoning": 50.0,
+            "Drawing_Interpretation": 66.67,
+            "Interior": 73.91,
+            "Materials": 90.7,
+            "Safety_Management": 80.49,
+            "Standard_Nomenclature": 86.67,
+            "Structural_Engineering": 67.65
+          },
+          "dimensions": {
+            "Domain-specific Terminology": 86.67,
+            "Domain-specific Knowledge": 80.21,
+            "Expert-level Reasoning": 50.0,
+            "Drawing Interpretation": 66.67,
+            "Exper-level Comprehension": 64.33
+          }
+        },
+        "all": {
+          "total": 76.39,
+          "subjects": {
+            "Architectural_Planning": 79.6,
+            "Building_System": 81.95,
+            "Comprehensive_Understanding": 63.24,
+            "Construction_Management": 77.99,
+            "Domain_Reasoning": 65.67,
+            "Drawing_Interpretation": 53.73,
+            "Interior": 64.79,
+            "Materials": 88.43,
+            "Safety_Management": 76.48,
+            "Standard_Nomenclature": 91.4,
+            "Structural_Engineering": 68.52
+          },
+          "dimensions": {
+            "Domain-specific Terminology": 91.4,
+            "Domain-specific Knowledge": 77.24,
+            "Expert-level Reasoning": 65.67,
+            "Drawing Interpretation": 53.73,
+            "Exper-level Comprehension": 63.24
+          }
+        }
+      }
+    },
+    {
+      "model_id": "gpt-5.2",
+      "name": "GPT-5.2",
+      "splits": {
+        "dev": {
+          "total": 80.0,
+          "subjects": {
+            "Architectural_Planning": 66.67,
+            "Building_System": 80.0,
+            "Comprehensive_Understanding": 50.0,
+            "Construction_Management": 100.0,
+            "Domain_Reasoning": 66.67,
+            "Drawing_Interpretation": 60.0,
+            "Interior": 83.33,
+            "Materials": 100.0,
+            "Safety_Management": 100.0,
+            "Standard_Nomenclature": 100.0,
+            "Structural_Engineering": 0.0
+          },
+          "dimensions": {
+            "Domain-specific Terminology": 100.0,
+            "Domain-specific Knowledge": 84.85,
+            "Expert-level Reasoning": 66.67,
+            "Drawing Interpretation": 60.0,
+            "Exper-level Comprehension": 50.0
+          }
+        },
+        "test": {
+          "total": 73.88,
+          "subjects": {
+            "Architectural_Planning": 79.18,
+            "Building_System": 80.38,
+            "Comprehensive_Understanding": 54.66,
+            "Construction_Management": 75.82,
+            "Domain_Reasoning": 42.35,
+            "Drawing_Interpretation": 57.45,
+            "Interior": 64.99,
+            "Materials": 86.73,
+            "Safety_Management": 74.73,
+            "Standard_Nomenclature": 100.0,
+            "Structural_Engineering": 54.97
+          },
+          "dimensions": {
+            "Domain-specific Terminology": 100.0,
+            "Domain-specific Knowledge": 74.48,
+            "Expert-level Reasoning": 42.35,
+            "Drawing Interpretation": 57.45,
+            "Exper-level Comprehension": 54.66
+          }
+        },
+        "val": {
+          "total": 71.32,
+          "subjects": {
+            "Architectural_Planning": 87.8,
+            "Building_System": 81.63,
+            "Comprehensive_Understanding": 54.78,
+            "Construction_Management": 73.53,
+            "Domain_Reasoning": 30.0,
+            "Drawing_Interpretation": 44.44,
+            "Interior": 78.26,
+            "Materials": 88.37,
+            "Safety_Management": 82.93,
+            "Standard_Nomenclature": 100.0,
+            "Structural_Engineering": 47.06
+          },
+          "dimensions": {
+            "Domain-specific Terminology": 100.0,
+            "Domain-specific Knowledge": 78.12,
+            "Expert-level Reasoning": 30.0,
+            "Drawing Interpretation": 44.44,
+            "Exper-level Comprehension": 54.78
+          }
+        },
+        "all": {
+          "total": 73.65,
+          "subjects": {
+            "Architectural_Planning": 79.8,
+            "Building_System": 80.52,
+            "Comprehensive_Understanding": 54.66,
+            "Construction_Management": 75.9,
+            "Domain_Reasoning": 42.16,
+            "Drawing_Interpretation": 56.77,
+            "Interior": 66.75,
+            "Materials": 87.12,
+            "Safety_Management": 75.77,
+            "Standard_Nomenclature": 100.0,
+            "Structural_Engineering": 53.97
+          },
+          "dimensions": {
+            "Domain-specific Terminology": 100.0,
+            "Domain-specific Knowledge": 74.93,
+            "Expert-level Reasoning": 42.16,
+            "Drawing Interpretation": 56.77,
+            "Exper-level Comprehension": 54.66
+          }
+        }
+      }
+    },
+    {
+      "model_id": "gpt-5.4",
+      "name": "GPT-5.4",
+      "splits": {
+        "dev": {
+          "total": 82.0,
+          "subjects": {
+            "Architectural_Planning": 66.67,
+            "Building_System": 60.0,
+            "Comprehensive_Understanding": 75.0,
+            "Construction_Management": 100.0,
+            "Domain_Reasoning": 66.67,
+            "Drawing_Interpretation": 60.0,
+            "Interior": 83.33,
+            "Materials": 100.0,
+            "Safety_Management": 100.0,
+            "Standard_Nomenclature": 100.0,
+            "Structural_Engineering": 50.0
+          },
+          "dimensions": {
+            "Domain-specific Terminology": 100.0,
+            "Domain-specific Knowledge": 84.85,
+            "Expert-level Reasoning": 66.67,
+            "Drawing Interpretation": 60.0,
+            "Exper-level Comprehension": 75.0
+          }
+        },
+        "test": {
+          "total": 73.43,
+          "subjects": {
+            "Architectural_Planning": 81.13,
+            "Building_System": 79.02,
+            "Comprehensive_Understanding": 46.58,
+            "Construction_Management": 77.46,
+            "Domain_Reasoning": 40.0,
+            "Drawing_Interpretation": 55.32,
+            "Interior": 63.87,
+            "Materials": 88.21,
+            "Safety_Management": 76.06,
+            "Standard_Nomenclature": 99.78,
+            "Structural_Engineering": 51.17
+          },
+          "dimensions": {
+            "Domain-specific Terminology": 99.78,
+            "Domain-specific Knowledge": 74.7,
+            "Expert-level Reasoning": 40.0,
+            "Drawing Interpretation": 55.32,
+            "Exper-level Comprehension": 46.58
+          }
+        },
+        "val": {
+          "total": 68.76,
+          "subjects": {
+            "Architectural_Planning": 85.37,
+            "Building_System": 79.59,
+            "Comprehensive_Understanding": 48.41,
+            "Construction_Management": 79.41,
+            "Domain_Reasoning": 30.0,
+            "Drawing_Interpretation": 66.67,
+            "Interior": 65.22,
+            "Materials": 88.37,
+            "Safety_Management": 82.93,
+            "Standard_Nomenclature": 100.0,
+            "Structural_Engineering": 50.0
+          },
+          "dimensions": {
+            "Domain-specific Terminology": 100.0,
+            "Domain-specific Knowledge": 76.39,
+            "Expert-level Reasoning": 30.0,
+            "Drawing Interpretation": 66.67,
+            "Exper-level Comprehension": 48.41
+          }
+        },
+        "all": {
+          "total": 72.98,
+          "subjects": {
+            "Architectural_Planning": 81.39,
+            "Building_System": 78.86,
+            "Comprehensive_Understanding": 47.83,
+            "Construction_Management": 77.8,
+            "Domain_Reasoning": 39.93,
+            "Drawing_Interpretation": 56.13,
+            "Interior": 64.3,
+            "Materials": 88.43,
+            "Safety_Management": 76.96,
+            "Standard_Nomenclature": 99.8,
+            "Structural_Engineering": 51.06
+          },
+          "dimensions": {
+            "Domain-specific Terminology": 99.8,
+            "Domain-specific Knowledge": 74.96,
+            "Expert-level Reasoning": 39.93,
+            "Drawing Interpretation": 56.13,
+            "Exper-level Comprehension": 47.83
+          }
+        }
+      }
+    },
+    {
+      "model_id": "gpt-5.1",
+      "name": "GPT-5.1",
+      "splits": {
+        "dev": {
+          "total": 74.0,
+          "subjects": {
+            "Architectural_Planning": 66.67,
+            "Building_System": 40.0,
+            "Comprehensive_Understanding": 50.0,
+            "Construction_Management": 100.0,
+            "Domain_Reasoning": 33.33,
+            "Drawing_Interpretation": 60.0,
+            "Interior": 100.0,
+            "Materials": 87.5,
+            "Safety_Management": 75.0,
+            "Standard_Nomenclature": 100.0,
+            "Structural_Engineering": 50.0
+          },
+          "dimensions": {
+            "Domain-specific Terminology": 100.0,
+            "Domain-specific Knowledge": 78.79,
+            "Expert-level Reasoning": 33.33,
+            "Drawing Interpretation": 60.0,
+            "Exper-level Comprehension": 50.0
+          }
+        },
+        "test": {
+          "total": 72.67,
+          "subjects": {
+            "Architectural_Planning": 77.87,
+            "Building_System": 77.38,
+            "Comprehensive_Understanding": 50.31,
+            "Construction_Management": 78.89,
+            "Domain_Reasoning": 40.39,
+            "Drawing_Interpretation": 56.03,
+            "Interior": 61.34,
+            "Materials": 86.73,
+            "Safety_Management": 75.0,
+            "Standard_Nomenclature": 100.0,
+            "Structural_Engineering": 49.71
+          },
+          "dimensions": {
+            "Domain-specific Terminology": 100.0,
+            "Domain-specific Knowledge": 73.34,
+            "Expert-level Reasoning": 40.39,
+            "Drawing Interpretation": 56.03,
+            "Exper-level Comprehension": 50.31
+          }
+        },
+        "val": {
+          "total": 70.92,
+          "subjects": {
+            "Architectural_Planning": 92.68,
+            "Building_System": 81.63,
+            "Comprehensive_Understanding": 49.04,
+            "Construction_Management": 70.59,
+            "Domain_Reasoning": 50.0,
+            "Drawing_Interpretation": 55.56,
+            "Interior": 78.26,
+            "Materials": 93.02,
+            "Safety_Management": 80.49,
+            "Standard_Nomenclature": 100.0,
+            "Structural_Engineering": 52.94
+          },
+          "dimensions": {
+            "Domain-specific Terminology": 100.0,
+            "Domain-specific Knowledge": 79.51,
+            "Expert-level Reasoning": 50.0,
+            "Drawing Interpretation": 55.56,
+            "Exper-level Comprehension": 49.04
+          }
+        },
+        "all": {
+          "total": 72.48,
+          "subjects": {
+            "Architectural_Planning": 79.01,
+            "Building_System": 77.43,
+            "Comprehensive_Understanding": 49.69,
+            "Construction_Management": 78.56,
+            "Domain_Reasoning": 40.67,
+            "Drawing_Interpretation": 56.13,
+            "Interior": 63.81,
+            "Materials": 87.34,
+            "Safety_Management": 75.53,
+            "Standard_Nomenclature": 100.0,
+            "Structural_Engineering": 50.0
+          },
+          "dimensions": {
+            "Domain-specific Terminology": 100.0,
+            "Domain-specific Knowledge": 73.97,
+            "Expert-level Reasoning": 40.67,
+            "Drawing Interpretation": 56.13,
+            "Exper-level Comprehension": 49.69
+          }
+        }
+      }
+    },
+    {
+      "model_id": "gpt-4.1",
+      "name": "GPT-4.1",
+      "splits": {
+        "dev": {
+          "total": 78.72,
+          "subjects": {
+            "Architectural_Planning": 66.67,
+            "Building_System": 80.0,
+            "Comprehensive_Understanding": 66.67,
+            "Construction_Management": 100.0,
+            "Domain_Reasoning": 33.33,
+            "Drawing_Interpretation": 100.0,
+            "Interior": 83.33,
+            "Materials": 87.5,
+            "Safety_Management": 75.0,
+            "Standard_Nomenclature": 100.0,
+            "Structural_Engineering": 0.0
+          },
+          "dimensions": {
+            "Domain-specific Terminology": 100.0,
+            "Domain-specific Knowledge": 78.79,
+            "Expert-level Reasoning": 33.33,
+            "Drawing Interpretation": 100.0,
+            "Exper-level Comprehension": 66.67
+          }
+        },
+        "test": {
+          "total": 72.74,
+          "subjects": {
+            "Architectural_Planning": 75.92,
+            "Building_System": 78.75,
+            "Comprehensive_Understanding": 45.96,
+            "Construction_Management": 77.05,
+            "Domain_Reasoning": 47.84,
+            "Drawing_Interpretation": 48.36,
+            "Interior": 64.15,
+            "Materials": 84.77,
+            "Safety_Management": 73.14,
+            "Standard_Nomenclature": 99.56,
+            "Structural_Engineering": 54.68
+          },
+          "dimensions": {
+            "Domain-specific Terminology": 99.56,
+            "Domain-specific Knowledge": 73.3,
+            "Expert-level Reasoning": 47.84,
+            "Drawing Interpretation": 48.36,
+            "Exper-level Comprehension": 45.96
+          }
+        },
+        "val": {
+          "total": 69.55,
+          "subjects": {
+            "Architectural_Planning": 80.49,
+            "Building_System": 81.63,
+            "Comprehensive_Understanding": 45.22,
+            "Construction_Management": 70.59,
+            "Domain_Reasoning": 40.0,
+            "Drawing_Interpretation": 55.56,
+            "Interior": 82.61,
+            "Materials": 90.7,
+            "Safety_Management": 85.37,
+            "Standard_Nomenclature": 100.0,
+            "Structural_Engineering": 58.82
+          },
+          "dimensions": {
+            "Domain-specific Terminology": 100.0,
+            "Domain-specific Knowledge": 79.51,
+            "Expert-level Reasoning": 40.0,
+            "Drawing Interpretation": 55.56,
+            "Exper-level Comprehension": 45.22
+          }
+        },
+        "all": {
+          "total": 72.43,
+          "subjects": {
+            "Architectural_Planning": 76.24,
+            "Building_System": 79.1,
+            "Comprehensive_Understanding": 45.79,
+            "Construction_Management": 76.85,
+            "Domain_Reasoning": 47.39,
+            "Drawing_Interpretation": 50.0,
+            "Interior": 66.5,
+            "Materials": 85.37,
+            "Safety_Management": 74.35,
+            "Standard_Nomenclature": 99.6,
+            "Structural_Engineering": 54.76
+          },
+          "dimensions": {
+            "Domain-specific Terminology": 99.6,
+            "Domain-specific Knowledge": 73.93,
+            "Expert-level Reasoning": 47.39,
+            "Drawing Interpretation": 50.0,
+            "Exper-level Comprehension": 45.79
+          }
+        }
+      }
+    },
+    {
+      "model_id": "gpt-oss-120b",
+      "name": "gpt-oss-120b",
+      "splits": {
+        "dev": {
+          "total": 82.98,
+          "subjects": {
+            "Architectural_Planning": 66.67,
+            "Building_System": 60.0,
+            "Comprehensive_Understanding": 33.33,
+            "Construction_Management": 100.0,
+            "Domain_Reasoning": 66.67,
+            "Drawing_Interpretation": 66.67,
+            "Interior": 83.33,
+            "Materials": 100.0,
+            "Safety_Management": 100.0,
+            "Standard_Nomenclature": 100.0,
+            "Structural_Engineering": 100.0
+          },
+          "dimensions": {
+            "Domain-specific Terminology": 100.0,
+            "Domain-specific Knowledge": 87.88,
+            "Expert-level Reasoning": 66.67,
+            "Drawing Interpretation": 66.67,
+            "Exper-level Comprehension": 33.33
+          }
+        },
+        "test": {
+          "total": 69.23,
+          "subjects": {
+            "Architectural_Planning": 71.8,
+            "Building_System": 72.48,
+            "Comprehensive_Understanding": 24.22,
+            "Construction_Management": 70.29,
+            "Domain_Reasoning": 53.73,
+            "Drawing_Interpretation": 36.89,
+            "Interior": 59.66,
+            "Materials": 85.01,
+            "Safety_Management": 69.68,
+            "Standard_Nomenclature": 100.0,
+            "Structural_Engineering": 55.26
+          },
+          "dimensions": {
+            "Domain-specific Terminology": 100.0,
+            "Domain-specific Knowledge": 69.69,
+            "Expert-level Reasoning": 53.73,
+            "Drawing Interpretation": 36.89,
+            "Exper-level Comprehension": 24.22
+          }
+        },
+        "val": {
+          "total": 60.31,
+          "subjects": {
+            "Architectural_Planning": 75.61,
+            "Building_System": 73.47,
+            "Comprehensive_Understanding": 29.94,
+            "Construction_Management": 73.53,
+            "Domain_Reasoning": 50.0,
+            "Drawing_Interpretation": 33.33,
+            "Interior": 65.22,
+            "Materials": 83.72,
+            "Safety_Management": 80.49,
+            "Standard_Nomenclature": 100.0,
+            "Structural_Engineering": 47.06
+          },
+          "dimensions": {
+            "Domain-specific Terminology": 100.0,
+            "Domain-specific Knowledge": 71.88,
+            "Expert-level Reasoning": 50.0,
+            "Drawing Interpretation": 33.33,
+            "Exper-level Comprehension": 29.94
+          }
+        },
+        "all": {
+          "total": 68.33,
+          "subjects": {
+            "Architectural_Planning": 72.08,
+            "Building_System": 72.45,
+            "Comprehensive_Understanding": 27.1,
+            "Construction_Management": 70.78,
+            "Domain_Reasoning": 53.73,
+            "Drawing_Interpretation": 37.31,
+            "Interior": 60.64,
+            "Materials": 85.15,
+            "Safety_Management": 71.02,
+            "Standard_Nomenclature": 100.0,
+            "Structural_Engineering": 54.76
+          },
+          "dimensions": {
+            "Domain-specific Terminology": 100.0,
+            "Domain-specific Knowledge": 70.09,
+            "Expert-level Reasoning": 53.73,
+            "Drawing Interpretation": 37.31,
+            "Exper-level Comprehension": 27.1
+          }
+        }
+      }
+    },
+    {
+      "model_id": "gemini-2.5-flash",
+      "name": "Gemini 2.5 Flash",
+      "splits": {
+        "dev": {
+          "total": 59.57,
+          "subjects": {
+            "Architectural_Planning": 100.0,
+            "Building_System": 80.0,
+            "Comprehensive_Understanding": 66.67,
+            "Construction_Management": 100.0,
+            "Domain_Reasoning": 100.0,
+            "Drawing_Interpretation": 0.0,
+            "Interior": 33.33,
+            "Materials": 25.0,
+            "Safety_Management": 50.0,
+            "Standard_Nomenclature": 80.0,
+            "Structural_Engineering": 50.0
+          },
+          "dimensions": {
+            "Domain-specific Terminology": 80.0,
+            "Domain-specific Knowledge": 57.58,
+            "Expert-level Reasoning": 100.0,
+            "Drawing Interpretation": 0.0,
+            "Exper-level Comprehension": 66.67
+          }
+        },
+        "test": {
+          "total": 67.7,
+          "subjects": {
+            "Architectural_Planning": 61.39,
+            "Building_System": 66.49,
+            "Comprehensive_Understanding": 65.22,
+            "Construction_Management": 66.8,
+            "Domain_Reasoning": 61.57,
+            "Drawing_Interpretation": 42.62,
+            "Interior": 58.54,
+            "Materials": 75.68,
+            "Safety_Management": 63.3,
+            "Standard_Nomenclature": 97.11,
+            "Structural_Engineering": 59.65
+          },
+          "dimensions": {
+            "Domain-specific Terminology": 97.11,
+            "Domain-specific Knowledge": 64.76,
+            "Expert-level Reasoning": 61.57,
+            "Drawing Interpretation": 42.62,
+            "Exper-level Comprehension": 65.22
+          }
+        },
+        "val": {
+          "total": 68.37,
+          "subjects": {
+            "Architectural_Planning": 63.41,
+            "Building_System": 67.35,
+            "Comprehensive_Understanding": 61.78,
+            "Construction_Management": 61.76,
+            "Domain_Reasoning": 70.0,
+            "Drawing_Interpretation": 33.33,
+            "Interior": 76.09,
+            "Materials": 65.12,
+            "Safety_Management": 78.05,
+            "Standard_Nomenclature": 97.78,
+            "Structural_Engineering": 64.71
+          },
+          "dimensions": {
+            "Domain-specific Terminology": 97.78,
+            "Domain-specific Knowledge": 68.4,
+            "Expert-level Reasoning": 70.0,
+            "Drawing Interpretation": 33.33,
+            "Exper-level Comprehension": 61.78
+          }
+        },
+        "all": {
+          "total": 67.69,
+          "subjects": {
+            "Architectural_Planning": 61.78,
+            "Building_System": 66.75,
+            "Comprehensive_Understanding": 63.55,
+            "Construction_Management": 66.79,
+            "Domain_Reasoning": 62.31,
+            "Drawing_Interpretation": 41.04,
+            "Interior": 60.15,
+            "Materials": 73.8,
+            "Safety_Management": 64.61,
+            "Standard_Nomenclature": 97.0,
+            "Structural_Engineering": 60.05
+          },
+          "dimensions": {
+            "Domain-specific Terminology": 97.0,
+            "Domain-specific Knowledge": 65.02,
+            "Expert-level Reasoning": 62.31,
+            "Drawing Interpretation": 41.04,
+            "Exper-level Comprehension": 63.55
+          }
+        }
+      }
+    },
+    {
+      "model_id": "gpt-oss-20b",
+      "name": "gpt-oss-20b",
+      "splits": {
+        "dev": {
+          "total": 72.34,
+          "subjects": {
+            "Architectural_Planning": 66.67,
+            "Building_System": 80.0,
+            "Comprehensive_Understanding": 33.33,
+            "Construction_Management": 100.0,
+            "Domain_Reasoning": 33.33,
+            "Drawing_Interpretation": 66.67,
+            "Interior": 50.0,
+            "Materials": 75.0,
+            "Safety_Management": 75.0,
+            "Standard_Nomenclature": 100.0,
+            "Structural_Engineering": 100.0
+          },
+          "dimensions": {
+            "Domain-specific Terminology": 100.0,
+            "Domain-specific Knowledge": 75.76,
+            "Expert-level Reasoning": 33.33,
+            "Drawing Interpretation": 66.67,
+            "Exper-level Comprehension": 33.33
+          }
+        },
+        "test": {
+          "total": 66.24,
+          "subjects": {
+            "Architectural_Planning": 68.11,
+            "Building_System": 69.21,
+            "Comprehensive_Understanding": 30.43,
+            "Construction_Management": 67.42,
+            "Domain_Reasoning": 42.75,
+            "Drawing_Interpretation": 45.9,
+            "Interior": 54.34,
+            "Materials": 78.13,
+            "Safety_Management": 68.35,
+            "Standard_Nomenclature": 99.56,
+            "Structural_Engineering": 52.63
+          },
+          "dimensions": {
+            "Domain-specific Terminology": 99.56,
+            "Domain-specific Knowledge": 65.98,
+            "Expert-level Reasoning": 42.75,
+            "Drawing Interpretation": 45.9,
+            "Exper-level Comprehension": 30.43
+          }
+        },
+        "val": {
+          "total": 60.71,
+          "subjects": {
+            "Architectural_Planning": 65.85,
+            "Building_System": 67.35,
+            "Comprehensive_Understanding": 31.85,
+            "Construction_Management": 79.41,
+            "Domain_Reasoning": 30.0,
+            "Drawing_Interpretation": 33.33,
+            "Interior": 69.57,
+            "Materials": 86.05,
+            "Safety_Management": 75.61,
+            "Standard_Nomenclature": 100.0,
+            "Structural_Engineering": 61.76
+          },
+          "dimensions": {
+            "Domain-specific Terminology": 100.0,
+            "Domain-specific Knowledge": 72.22,
+            "Expert-level Reasoning": 30.0,
+            "Drawing Interpretation": 33.33,
+            "Exper-level Comprehension": 31.85
+          }
+        },
+        "all": {
+          "total": 65.66,
+          "subjects": {
+            "Architectural_Planning": 67.92,
+            "Building_System": 69.12,
+            "Comprehensive_Understanding": 31.15,
+            "Construction_Management": 68.5,
+            "Domain_Reasoning": 42.16,
+            "Drawing_Interpretation": 45.52,
+            "Interior": 55.99,
+            "Materials": 78.82,
+            "Safety_Management": 69.12,
+            "Standard_Nomenclature": 99.6,
+            "Structural_Engineering": 53.7
+          },
+          "dimensions": {
+            "Domain-specific Terminology": 99.6,
+            "Domain-specific Knowledge": 66.66,
+            "Expert-level Reasoning": 42.16,
+            "Drawing Interpretation": 45.52,
+            "Exper-level Comprehension": 31.15
+          }
+        }
+      }
+    },
+    {
+      "model_id": "llama4-scout",
+      "name": "llama4:scout",
+      "splits": {
+        "dev": {
+          "total": 46.81,
+          "subjects": {
+            "Architectural_Planning": 33.33,
+            "Building_System": 60.0,
+            "Comprehensive_Understanding": 33.33,
+            "Construction_Management": 20.0,
+            "Domain_Reasoning": 66.67,
+            "Drawing_Interpretation": 66.67,
+            "Interior": 50.0,
+            "Materials": 50.0,
+            "Safety_Management": 50.0,
+            "Standard_Nomenclature": 40.0,
+            "Structural_Engineering": 50.0
+          },
+          "dimensions": {
+            "Domain-specific Terminology": 40.0,
+            "Domain-specific Knowledge": 45.45,
+            "Expert-level Reasoning": 66.67,
+            "Drawing Interpretation": 66.67,
+            "Exper-level Comprehension": 33.33
+          }
+        },
+        "test": {
+          "total": 55.44,
+          "subjects": {
+            "Architectural_Planning": 58.79,
+            "Building_System": 61.85,
+            "Comprehensive_Understanding": 18.01,
+            "Construction_Management": 59.22,
+            "Domain_Reasoning": 52.94,
+            "Drawing_Interpretation": 31.97,
+            "Interior": 52.1,
+            "Materials": 66.34,
+            "Safety_Management": 57.18,
+            "Standard_Nomenclature": 57.56,
+            "Structural_Engineering": 52.34
+          },
+          "dimensions": {
+            "Domain-specific Terminology": 57.56,
+            "Domain-specific Knowledge": 58.51,
+            "Expert-level Reasoning": 52.94,
+            "Drawing Interpretation": 31.97,
+            "Exper-level Comprehension": 18.01
+          }
+        },
+        "val": {
+          "total": 46.95,
+          "subjects": {
+            "Architectural_Planning": 63.41,
+            "Building_System": 57.14,
+            "Comprehensive_Understanding": 16.56,
+            "Construction_Management": 73.53,
+            "Domain_Reasoning": 20.0,
+            "Drawing_Interpretation": 33.33,
+            "Interior": 65.22,
+            "Materials": 55.81,
+            "Safety_Management": 73.17,
+            "Standard_Nomenclature": 57.78,
+            "Structural_Engineering": 55.88
+          },
+          "dimensions": {
+            "Domain-specific Terminology": 57.78,
+            "Domain-specific Knowledge": 63.19,
+            "Expert-level Reasoning": 20.0,
+            "Drawing Interpretation": 33.33,
+            "Exper-level Comprehension": 16.56
+          }
+        },
+        "all": {
+          "total": 54.35,
+          "subjects": {
+            "Architectural_Planning": 59.01,
+            "Building_System": 61.28,
+            "Comprehensive_Understanding": 17.45,
+            "Construction_Management": 59.77,
+            "Domain_Reasoning": 51.87,
+            "Drawing_Interpretation": 32.84,
+            "Interior": 53.55,
+            "Materials": 65.07,
+            "Safety_Management": 58.67,
+            "Standard_Nomenclature": 57.4,
+            "Structural_Engineering": 52.65
+          },
+          "dimensions": {
+            "Domain-specific Terminology": 57.4,
+            "Domain-specific Knowledge": 58.8,
+            "Expert-level Reasoning": 51.87,
+            "Drawing Interpretation": 32.84,
+            "Exper-level Comprehension": 17.45
+          }
+        }
+      }
+    },
+    {
+      "model_id": "llava-7b",
+      "name": "llava-v1.6:7b",
+      "splits": {
+        "dev": {
+          "total": 53.19,
+          "subjects": {
+            "Architectural_Planning": 66.67,
+            "Building_System": 20.0,
+            "Comprehensive_Understanding": 33.33,
+            "Construction_Management": 80.0,
+            "Domain_Reasoning": 33.33,
+            "Drawing_Interpretation": 33.33,
+            "Interior": 33.33,
+            "Materials": 50.0,
+            "Safety_Management": 75.0,
+            "Standard_Nomenclature": 100.0,
+            "Structural_Engineering": 50.0
+          },
+          "dimensions": {
+            "Domain-specific Terminology": 100.0,
+            "Domain-specific Knowledge": 51.52,
+            "Expert-level Reasoning": 33.33,
+            "Drawing Interpretation": 33.33,
+            "Exper-level Comprehension": 33.33
+          }
+        },
+        "test": {
+          "total": 49.1,
+          "subjects": {
+            "Architectural_Planning": 53.15,
+            "Building_System": 45.78,
+            "Comprehensive_Understanding": 19.25,
+            "Construction_Management": 48.36,
+            "Domain_Reasoning": 23.53,
+            "Drawing_Interpretation": 31.15,
+            "Interior": 41.46,
+            "Materials": 53.07,
+            "Safety_Management": 46.54,
+            "Standard_Nomenclature": 97.33,
+            "Structural_Engineering": 30.41
+          },
+          "dimensions": {
+            "Domain-specific Terminology": 97.33,
+            "Domain-specific Knowledge": 46.18,
+            "Expert-level Reasoning": 23.53,
+            "Drawing Interpretation": 31.15,
+            "Exper-level Comprehension": 19.25
+          }
+        },
+        "val": {
+          "total": 42.63,
+          "subjects": {
+            "Architectural_Planning": 48.78,
+            "Building_System": 46.94,
+            "Comprehensive_Understanding": 26.11,
+            "Construction_Management": 35.29,
+            "Domain_Reasoning": 20.0,
+            "Drawing_Interpretation": 33.33,
+            "Interior": 39.13,
+            "Materials": 48.84,
+            "Safety_Management": 56.1,
+            "Standard_Nomenclature": 97.78,
+            "Structural_Engineering": 29.41
+          },
+          "dimensions": {
+            "Domain-specific Terminology": 97.78,
+            "Domain-specific Knowledge": 44.1,
+            "Expert-level Reasoning": 20.0,
+            "Drawing Interpretation": 33.33,
+            "Exper-level Comprehension": 26.11
+          }
+        },
+        "all": {
+          "total": 48.39,
+          "subjects": {
+            "Architectural_Planning": 52.87,
+            "Building_System": 45.61,
+            "Comprehensive_Understanding": 22.74,
+            "Construction_Management": 47.82,
+            "Domain_Reasoning": 23.51,
+            "Drawing_Interpretation": 31.34,
+            "Interior": 41.08,
+            "Materials": 52.62,
+            "Safety_Management": 47.74,
+            "Standard_Nomenclature": 97.4,
+            "Structural_Engineering": 30.42
+          },
+          "dimensions": {
+            "Domain-specific Terminology": 97.4,
+            "Domain-specific Knowledge": 46.04,
+            "Expert-level Reasoning": 23.51,
+            "Drawing Interpretation": 31.34,
+            "Exper-level Comprehension": 22.74
+          }
+        }
+      }
+    },
+    {
+      "model_id": "llava-13b",
+      "name": "llava-v1.6:13b",
+      "splits": {
+        "dev": {
+          "total": 55.32,
+          "subjects": {
+            "Architectural_Planning": 0.0,
+            "Building_System": 40.0,
+            "Comprehensive_Understanding": 33.33,
+            "Construction_Management": 100.0,
+            "Domain_Reasoning": 0.0,
+            "Drawing_Interpretation": 66.67,
+            "Interior": 33.33,
+            "Materials": 62.5,
+            "Safety_Management": 75.0,
+            "Standard_Nomenclature": 100.0,
+            "Structural_Engineering": 50.0
+          },
+          "dimensions": {
+            "Domain-specific Terminology": 100.0,
+            "Domain-specific Knowledge": 54.55,
+            "Expert-level Reasoning": 0.0,
+            "Drawing Interpretation": 66.67,
+            "Exper-level Comprehension": 33.33
+          }
+        },
+        "test": {
+          "total": 48.6,
+          "subjects": {
+            "Architectural_Planning": 51.19,
+            "Building_System": 45.5,
+            "Comprehensive_Understanding": 28.57,
+            "Construction_Management": 45.29,
+            "Domain_Reasoning": 21.57,
+            "Drawing_Interpretation": 27.87,
+            "Interior": 39.22,
+            "Materials": 54.79,
+            "Safety_Management": 47.87,
+            "Standard_Nomenclature": 98.67,
+            "Structural_Engineering": 27.49
+          },
+          "dimensions": {
+            "Domain-specific Terminology": 98.67,
+            "Domain-specific Knowledge": 45.07,
+            "Expert-level Reasoning": 21.57,
+            "Drawing Interpretation": 27.87,
+            "Exper-level Comprehension": 28.57
+          }
+        },
+        "val": {
+          "total": 44.4,
+          "subjects": {
+            "Architectural_Planning": 36.59,
+            "Building_System": 44.9,
+            "Comprehensive_Understanding": 32.48,
+            "Construction_Management": 35.29,
+            "Domain_Reasoning": 20.0,
+            "Drawing_Interpretation": 22.22,
+            "Interior": 36.96,
+            "Materials": 58.14,
+            "Safety_Management": 58.54,
+            "Standard_Nomenclature": 100.0,
+            "Structural_Engineering": 32.35
+          },
+          "dimensions": {
+            "Domain-specific Terminology": 100.0,
+            "Domain-specific Knowledge": 43.75,
+            "Expert-level Reasoning": 20.0,
+            "Drawing Interpretation": 22.22,
+            "Exper-level Comprehension": 32.48
+          }
+        },
+        "all": {
+          "total": 48.18,
+          "subjects": {
+            "Architectural_Planning": 49.7,
+            "Building_System": 45.37,
+            "Comprehensive_Understanding": 30.53,
+            "Construction_Management": 45.16,
+            "Domain_Reasoning": 21.27,
+            "Drawing_Interpretation": 28.36,
+            "Interior": 38.88,
+            "Materials": 55.24,
+            "Safety_Management": 49.17,
+            "Standard_Nomenclature": 98.8,
+            "Structural_Engineering": 28.04
+          },
+          "dimensions": {
+            "Domain-specific Terminology": 98.8,
+            "Domain-specific Knowledge": 45.05,
+            "Expert-level Reasoning": 21.27,
+            "Drawing Interpretation": 28.36,
+            "Exper-level Comprehension": 30.53
+          }
+        }
+      }
+    },
+    {
+      "model_id": "deepseek-vl2",
+      "name": "deepseek-vl2",
+      "splits": {
+        "dev": {
+          "total": 48.94,
+          "subjects": {
+            "Architectural_Planning": 33.33,
+            "Building_System": 40.0,
+            "Comprehensive_Understanding": 0.0,
+            "Construction_Management": 100.0,
+            "Domain_Reasoning": 33.33,
+            "Drawing_Interpretation": 0.0,
+            "Interior": 33.33,
+            "Materials": 50.0,
+            "Safety_Management": 75.0,
+            "Standard_Nomenclature": 80.0,
+            "Structural_Engineering": 50.0
+          },
+          "dimensions": {
+            "Domain-specific Terminology": 80.0,
+            "Domain-specific Knowledge": 54.55,
+            "Expert-level Reasoning": 33.33,
+            "Drawing Interpretation": 0.0,
+            "Exper-level Comprehension": 0.0
+          }
+        },
+        "test": {
+          "total": 38.3,
+          "subjects": {
+            "Architectural_Planning": 38.61,
+            "Building_System": 35.42,
+            "Comprehensive_Understanding": 1.24,
+            "Construction_Management": 37.91,
+            "Domain_Reasoning": 7.45,
+            "Drawing_Interpretation": 25.41,
+            "Interior": 31.65,
+            "Materials": 46.68,
+            "Safety_Management": 37.77,
+            "Standard_Nomenclature": 85.11,
+            "Structural_Engineering": 22.51
+          },
+          "dimensions": {
+            "Domain-specific Terminology": 85.11,
+            "Domain-specific Knowledge": 36.28,
+            "Expert-level Reasoning": 7.45,
+            "Drawing Interpretation": 25.41,
+            "Exper-level Comprehension": 1.24
+          }
+        },
+        "val": {
+          "total": 31.43,
+          "subjects": {
+            "Architectural_Planning": 43.9,
+            "Building_System": 34.69,
+            "Comprehensive_Understanding": 1.27,
+            "Construction_Management": 38.24,
+            "Domain_Reasoning": 0.0,
+            "Drawing_Interpretation": 0.0,
+            "Interior": 45.65,
+            "Materials": 37.21,
+            "Safety_Management": 58.54,
+            "Standard_Nomenclature": 91.11,
+            "Structural_Engineering": 23.53
+          },
+          "dimensions": {
+            "Domain-specific Terminology": 91.11,
+            "Domain-specific Knowledge": 40.62,
+            "Expert-level Reasoning": 0.0,
+            "Drawing Interpretation": 0.0,
+            "Exper-level Comprehension": 1.27
+          }
+        },
+        "all": {
+          "total": 37.61,
+          "subjects": {
+            "Architectural_Planning": 39.01,
+            "Building_System": 35.39,
+            "Comprehensive_Understanding": 1.25,
+            "Construction_Management": 38.52,
+            "Domain_Reasoning": 7.46,
+            "Drawing_Interpretation": 23.13,
+            "Interior": 33.25,
+            "Materials": 45.85,
+            "Safety_Management": 40.14,
+            "Standard_Nomenclature": 85.6,
+            "Structural_Engineering": 22.75
+          },
+          "dimensions": {
+            "Domain-specific Terminology": 85.6,
+            "Domain-specific Knowledge": 36.87,
+            "Expert-level Reasoning": 7.46,
+            "Drawing Interpretation": 23.13,
+            "Exper-level Comprehension": 1.25
+          }
+        }
+      }
+    },
+    {
+      "model_id": "frequent_choice",
+      "name": "Frequent Choice",
+      "splits": {
+        "dev": {
+          "total": 53.19,
+          "subjects": {
+            "Architectural_Planning": 66.67,
+            "Building_System": 40.0,
+            "Comprehensive_Understanding": 100.0,
+            "Construction_Management": 60.0,
+            "Domain_Reasoning": 33.33,
+            "Drawing_Interpretation": 66.67,
+            "Interior": 50.0,
+            "Materials": 50.0,
+            "Safety_Management": 50.0,
+            "Standard_Nomenclature": 40.0,
+            "Structural_Engineering": 50.0
+          },
+          "dimensions": {
+            "Domain-specific Terminology": 40.0,
+            "Domain-specific Knowledge": 51.52,
+            "Expert-level Reasoning": 33.33,
+            "Drawing Interpretation": 66.67,
+            "Exper-level Comprehension": 100.0
+          }
+        },
+        "test": {
+          "total": 29.21,
+          "subjects": {
+            "Architectural_Planning": 29.5,
+            "Building_System": 26.98,
+            "Comprehensive_Understanding": 50.31,
+            "Construction_Management": 29.1,
+            "Domain_Reasoning": 23.53,
+            "Drawing_Interpretation": 41.8,
+            "Interior": 27.73,
+            "Materials": 28.26,
+            "Safety_Management": 31.91,
+            "Standard_Nomenclature": 24.22,
+            "Structural_Engineering": 27.49
+          },
+          "dimensions": {
+            "Domain-specific Terminology": 24.22,
+            "Domain-specific Knowledge": 28.77,
+            "Expert-level Reasoning": 23.53,
+            "Drawing Interpretation": 41.8,
+            "Exper-level Comprehension": 50.31
+          }
+        },
+        "val": {
+          "total": 39.1,
+          "subjects": {
+            "Architectural_Planning": 31.71,
+            "Building_System": 32.65,
+            "Comprehensive_Understanding": 49.68,
+            "Construction_Management": 38.24,
+            "Domain_Reasoning": 40.0,
+            "Drawing_Interpretation": 66.67,
+            "Interior": 34.78,
+            "Materials": 34.88,
+            "Safety_Management": 34.15,
+            "Standard_Nomenclature": 26.67,
+            "Structural_Engineering": 35.29
+          },
+          "dimensions": {
+            "Domain-specific Terminology": 26.67,
+            "Domain-specific Knowledge": 34.38,
+            "Expert-level Reasoning": 40.0,
+            "Drawing Interpretation": 66.67,
+            "Exper-level Comprehension": 49.68
+          }
+        },
+        "all": {
+          "total": 30.63,
+          "subjects": {
+            "Architectural_Planning": 29.9,
+            "Building_System": 27.79,
+            "Comprehensive_Understanding": 50.47,
+            "Construction_Management": 29.98,
+            "Domain_Reasoning": 24.25,
+            "Drawing_Interpretation": 44.03,
+            "Interior": 28.85,
+            "Materials": 29.26,
+            "Safety_Management": 32.3,
+            "Standard_Nomenclature": 24.6,
+            "Structural_Engineering": 28.31
+          },
+          "dimensions": {
+            "Domain-specific Terminology": 24.6,
+            "Domain-specific Knowledge": 29.53,
+            "Expert-level Reasoning": 24.25,
+            "Drawing Interpretation": 44.03,
+            "Exper-level Comprehension": 50.47
+          }
+        }
+      }
+    },
+    {
+      "model_id": "stratified_random_choice",
+      "name": "Stratified Random Choice",
+      "splits": {
+        "dev": {
+          "total": 42.55,
+          "subjects": {
+            "Architectural_Planning": 66.67,
+            "Building_System": 0.0,
+            "Comprehensive_Understanding": 100.0,
+            "Construction_Management": 40.0,
+            "Domain_Reasoning": 66.67,
+            "Drawing_Interpretation": 100.0,
+            "Interior": 33.33,
+            "Materials": 37.5,
+            "Safety_Management": 25.0,
+            "Standard_Nomenclature": 40.0,
+            "Structural_Engineering": 0.0
+          },
+          "dimensions": {
+            "Domain-specific Terminology": 40.0,
+            "Domain-specific Knowledge": 30.3,
+            "Expert-level Reasoning": 66.67,
+            "Drawing Interpretation": 100.0,
+            "Exper-level Comprehension": 100.0
+          }
+        },
+        "test": {
+          "total": 25.91,
+          "subjects": {
+            "Architectural_Planning": 25.81,
+            "Building_System": 22.89,
+            "Comprehensive_Understanding": 47.83,
+            "Construction_Management": 26.23,
+            "Domain_Reasoning": 21.18,
+            "Drawing_Interpretation": 33.61,
+            "Interior": 26.61,
+            "Materials": 23.83,
+            "Safety_Management": 25.53,
+            "Standard_Nomenclature": 20.89,
+            "Structural_Engineering": 28.07
+          },
+          "dimensions": {
+            "Domain-specific Terminology": 20.89,
+            "Domain-specific Knowledge": 25.55,
+            "Expert-level Reasoning": 21.18,
+            "Drawing Interpretation": 33.61,
+            "Exper-level Comprehension": 47.83
+          }
+        },
+        "val": {
+          "total": 37.52,
+          "subjects": {
+            "Architectural_Planning": 12.2,
+            "Building_System": 32.65,
+            "Comprehensive_Understanding": 59.24,
+            "Construction_Management": 38.24,
+            "Domain_Reasoning": 50.0,
+            "Drawing_Interpretation": 66.67,
+            "Interior": 21.74,
+            "Materials": 32.56,
+            "Safety_Management": 29.27,
+            "Standard_Nomenclature": 15.56,
+            "Structural_Engineering": 29.41
+          },
+          "dimensions": {
+            "Domain-specific Terminology": 15.56,
+            "Domain-specific Knowledge": 27.78,
+            "Expert-level Reasoning": 50.0,
+            "Drawing Interpretation": 66.67,
+            "Exper-level Comprehension": 59.24
+          }
+        },
+        "all": {
+          "total": 27.45,
+          "subjects": {
+            "Architectural_Planning": 24.95,
+            "Building_System": 23.75,
+            "Comprehensive_Understanding": 53.89,
+            "Construction_Management": 27.13,
+            "Domain_Reasoning": 22.76,
+            "Drawing_Interpretation": 37.31,
+            "Interior": 26.16,
+            "Materials": 24.89,
+            "Safety_Management": 25.89,
+            "Standard_Nomenclature": 20.6,
+            "Structural_Engineering": 28.04
+          },
+          "dimensions": {
+            "Domain-specific Terminology": 20.6,
+            "Domain-specific Knowledge": 25.81,
+            "Expert-level Reasoning": 22.76,
+            "Drawing Interpretation": 37.31,
+            "Exper-level Comprehension": 53.89
+          }
+        }
+      }
+    },
+    {
+      "model_id": "random_choice",
+      "name": "Random Choice",
+      "splits": {
+        "dev": {
+          "total": 17.02,
+          "subjects": {
+            "Architectural_Planning": 0.0,
+            "Building_System": 0.0,
+            "Comprehensive_Understanding": 0.0,
+            "Construction_Management": 20.0,
+            "Domain_Reasoning": 33.33,
+            "Drawing_Interpretation": 0.0,
+            "Interior": 16.67,
+            "Materials": 25.0,
+            "Safety_Management": 75.0,
+            "Standard_Nomenclature": 0.0,
+            "Structural_Engineering": 0.0
+          },
+          "dimensions": {
+            "Domain-specific Terminology": 0.0,
+            "Domain-specific Knowledge": 21.21,
+            "Expert-level Reasoning": 33.33,
+            "Drawing Interpretation": 0.0,
+            "Exper-level Comprehension": 0.0
+          }
+        },
+        "test": {
+          "total": 23.8,
+          "subjects": {
+            "Architectural_Planning": 26.03,
+            "Building_System": 27.25,
+            "Comprehensive_Understanding": 19.25,
+            "Construction_Management": 28.07,
+            "Domain_Reasoning": 19.22,
+            "Drawing_Interpretation": 13.11,
+            "Interior": 21.85,
+            "Materials": 24.08,
+            "Safety_Management": 26.06,
+            "Standard_Nomenclature": 20.22,
+            "Structural_Engineering": 24.27
+          },
+          "dimensions": {
+            "Domain-specific Terminology": 20.22,
+            "Domain-specific Knowledge": 25.52,
+            "Expert-level Reasoning": 19.22,
+            "Drawing Interpretation": 13.11,
+            "Exper-level Comprehension": 19.25
+          }
+        },
+        "val": {
+          "total": 26.33,
+          "subjects": {
+            "Architectural_Planning": 9.76,
+            "Building_System": 24.49,
+            "Comprehensive_Understanding": 36.94,
+            "Construction_Management": 23.53,
+            "Domain_Reasoning": 20.0,
+            "Drawing_Interpretation": 11.11,
+            "Interior": 15.22,
+            "Materials": 39.53,
+            "Safety_Management": 19.51,
+            "Standard_Nomenclature": 24.44,
+            "Structural_Engineering": 17.65
+          },
+          "dimensions": {
+            "Domain-specific Terminology": 24.44,
+            "Domain-specific Knowledge": 21.53,
+            "Expert-level Reasoning": 20.0,
+            "Drawing Interpretation": 11.11,
+            "Exper-level Comprehension": 36.94
+          }
+        },
+        "all": {
+          "total": 24.02,
+          "subjects": {
+            "Architectural_Planning": 24.55,
+            "Building_System": 26.6,
+            "Comprehensive_Understanding": 27.73,
+            "Construction_Management": 27.7,
+            "Domain_Reasoning": 19.4,
+            "Drawing_Interpretation": 12.69,
+            "Interior": 21.03,
+            "Materials": 25.55,
+            "Safety_Management": 25.89,
+            "Standard_Nomenclature": 20.4,
+            "Structural_Engineering": 23.54
+          },
+          "dimensions": {
+            "Domain-specific Terminology": 20.4,
+            "Domain-specific Knowledge": 25.1,
+            "Expert-level Reasoning": 19.4,
+            "Drawing Interpretation": 12.69,
+            "Exper-level Comprehension": 27.73
+          }
+        }
+      }
+    }
+  ]
+}
