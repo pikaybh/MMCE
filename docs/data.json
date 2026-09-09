@@ -1,5 +1,15 @@
 [
   {
+    "Name": "GPT-6 Astra",
+    "Size": "-",
+    "Date": "2026-09-09",
+    "Modality": "multimodal",
+    "Overall": 90.1,
+    "Val": 89,
+    "Test": 91.2,
+    "License": "proprietary"
+  },
+  {
     "Name": "Gemini 2.5 Pro",
     "Size": "-",
     "Date": "2025-10-09",
