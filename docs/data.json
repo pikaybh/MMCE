@@ -60,6 +60,16 @@
     "License": "proprietary"
   },
   {
+    "Name": "GPT-5.1",
+    "Size": "-",
+    "Date": "2026-09-09",
+    "Modality": "multimodal",
+    "Overall": 71.8,
+    "Val": 70.9,
+    "Test": 72.7,
+    "License": "proprietary"
+  },
+  {
     "Name": "GPT-4.1",
     "Size": "-",
     "Date": "2025-08-24",
@@ -87,16 +97,6 @@
     "Overall": 68,
     "Val": 68.4,
     "Test": 67.7,
-    "License": "proprietary"
-  },
-  {
-    "Name": "GPT-5.1",
-    "Size": "-",
-    "Date": "2026-01-09",
-    "Modality": "multimodal",
-    "Overall": 75.2,
-    "Val": 68,
-    "Test": 82.4,
     "License": "proprietary"
   },
   {

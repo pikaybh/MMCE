@@ -52,7 +52,7 @@ class MMCE(BaseModel):
         abbreviation="cu",
         description="Comprehensive Understanding",
         dimension="Exper-level Comprehension",
-        split={"dev": 3, "test": 161, "val": 157}, 
+        split={"dev": 4, "test": 161, "val": 157},
         locale=["en", "ko"],
         has_difficulty=False
     )

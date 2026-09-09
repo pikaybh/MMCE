@@ -75,15 +75,11 @@ class GPUFreeAPI(APIBase):
         super().__init__(**kwargs)
         self.model_id = model_id
         model_name = model_id.split("/")[-1]
-        if model_name == "gpt-6-astra":
+        if model_id.startswith("openai/"):
+            # Preserve the exact requested OpenAI model alias/snapshot.  Never
+            # collapse gpt-5.1/gpt-5.2/gpt-5.4 into the base gpt-5 model.
             self._model = _OpenAIHTTPChatInvoker(
                 model=model_name,
-                api_key=os.getenv("OPENAI_API_KEY", ""),
-            )
-        elif "gpt-5" in model_id:
-            # Preserve the existing benchmark behavior for prior GPT-5-family runs.
-            self._model = _OpenAIHTTPChatInvoker(
-                model="gpt-5",
                 api_key=os.getenv("OPENAI_API_KEY", ""),
             )
         else:
