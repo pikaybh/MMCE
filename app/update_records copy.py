@@ -10,6 +10,55 @@ from llms import llm_models
 
 OUTPUT_PATH = os.getenv("OUTPUT_PATH", "output")
 
+# First official public/API release dates. Evaluation dates are derived
+# independently from the benchmark result artifacts.
+MODEL_RELEASE_DATES = {
+    "gpt-6-astra": "2026-09-03",
+    "gpt-5.4": "2026-03-05",
+    "gpt-5.2": "2025-12-11",
+    "gpt-5.1": "2025-11-13",
+    "gpt-5": "2025-08-07",
+    "gpt-4.1": "2025-04-14",
+    "claude-sonnet-4-0": "2025-05-22",
+    "claude-opus-4-1": "2025-08-05",
+    "gemini-2.5-pro": "2025-06-17",
+    "gemini-2.5-flash": "2025-06-17",
+    "gemini-3-pro-preview": "2025-11-18",
+    "gpt-oss-20b": "2025-08-05",
+    "gpt-oss-120b": "2025-08-05",
+    "llama4-scout": "2025-04-05",
+    "Llama-4-Scout-17B-16E": "2025-04-05",
+    "llava-7b": "2024-01-30",
+    "llava-13b": "2024-01-30",
+    "liuhaotian/llava-v1.6-34b": "2024-01-30",
+    "deepseek-vl2": "2024-12-13",
+}
+
+# Durable MMCE evaluation dates for existing benchmark records.  This avoids
+# treating a later git checkout/file mtime as the original experiment date.
+MODEL_EVALUATION_DATES = {
+    "gpt-6-astra": "2026-09-09",
+    "gpt-5.4": "2026-09-09",
+    "gpt-5.2": "2026-09-09",
+    "gpt-5.1": "2026-09-09",
+    "gpt-5": "2025-08-26",
+    "gpt-4.1": "2025-08-24",
+    "claude-sonnet-4-0": "2025-08-31",
+    "claude-opus-4-1": "2025-08-29",
+    "gemini-2.5-pro": "2025-10-09",
+    "gemini-2.5-flash": "2025-09-01",
+    "gemini-3-pro-preview": "2026-01-12",
+    "gpt-oss-20b": "2025-08-27",
+    "gpt-oss-120b": "2025-08-26",
+    "llama4-scout": "2025-08-28",
+    "llava-7b": "2025-08-28",
+    "llava-13b": "2025-08-28",
+    "deepseek-vl2": "2025-09-08",
+    "random_choice": "2025-09-28",
+    "frequent_choice": "2025-09-28",
+    "stratified_random_choice": "2025-09-28",
+}
+
 
 def _model_meta():
     """Yield tuples of (provider, display_name, stable_id, raw_params, is_open_source, input_types)."""
@@ -225,7 +274,7 @@ def build_leaderboard(
 ) -> str:
     """Create leaderboard JSON at output/data/{locale}_{task}_{YYYY-MM-DD}.json.
 
-    Columns: Name, Size, Date, Overall, Val, Test, License (open-source|proprietary)
+    Columns: Name, Size, Released, Evaluated, Overall, Val, Test, License (open-source|proprietary)
     Overall = average of Val and Test (dev/extra excluded)
     Sorted by Val desc
     """
@@ -235,9 +284,11 @@ def build_leaderboard(
         test_dir = _find_result_file(locale, task, stable_last, "test")
         val_avg, val_date = _avg_score_in_dir(val_dir)
         test_avg, test_date = _avg_score_in_dir(test_dir)
-        # pick latest of val/test for Date
+        # Evaluation date comes from the latest val/test result artifact.
         dates = [d for d in (val_date, test_date) if d]
-        date_str = max(dates) if dates else datetime.now().strftime("%Y-%m-%d")
+        artifact_date = max(dates) if dates else datetime.now().strftime("%Y-%m-%d")
+        evaluated_str = MODEL_EVALUATION_DATES.get(stable_last, artifact_date)
+        released_str = MODEL_RELEASE_DATES.get(stable_last)
         overall = None
         if val_avg is not None and test_avg is not None:
             overall = (val_avg + test_avg) / 2
@@ -265,7 +316,8 @@ def build_leaderboard(
         row = {
             "Name": name,
             "Size": _format_size(params),
-            "Date": date_str,
+            "Released": released_str,
+            "Evaluated": evaluated_str,
             "Modality": modality_label,
             "Overall": fmt(overall),
             "Val": fmt(val_avg),
@@ -344,7 +396,7 @@ def build_html_from_json(json_path: str = "", out_dir: str = "docs", out_file: s
         raise ValueError("Leaderboard JSON must be a list of objects")
 
     # Determine columns (prefer custom order with scores: Overall, Val, Test)
-    preferred = ["Name", "Size", "Modality", "Overall", "Val", "Test", "License", "Date"]
+    preferred = ["Name", "Size", "Released", "Evaluated", "Modality", "Overall", "Val", "Test", "License"]
     keys = set()
     for r in rows:
         if isinstance(r, dict):

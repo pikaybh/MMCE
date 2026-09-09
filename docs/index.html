@@ -534,7 +534,7 @@
         </div>
         
         <p style="color: #9ca3af; font-size: 0.875rem; margin-bottom: 1rem;">
-            Last updated: <span id="lastUpdate">09/09/2026 16:20 KST</span>
+            Last updated: <span id="lastUpdate">09/09/2026 16:58 KST</span>
         </p>
         
         <div class="table-wrapper">
@@ -557,10 +557,17 @@
                             </span>
                         </th>
                         <th style="text-align: center;">
-                            Date
+                            Released
                             <span class="tooltip-icon">
                                 <i class="fas fa-question-circle"></i>
-                                <span class="tooltip-text">Release date of the model</span>
+                                <span class="tooltip-text">First official public/API release date of the evaluated model</span>
+                            </span>
+                        </th>
+                        <th style="text-align: center;">
+                            Evaluated
+                            <span class="tooltip-icon">
+                                <i class="fas fa-question-circle"></i>
+                                <span class="tooltip-text">Date the model was evaluated on MMCE</span>
                             </span>
                         </th>
                         <th style="text-align: center;">
@@ -783,7 +790,8 @@
                         <td style="font-weight: 600; color: #374151;">${index + 1}</td>
                         <td style="font-weight: 500;">${model.Name}</td>
                         <td style="text-align: center; color: #6b7280;">${model.Size}</td>
-                        <td style="text-align: center; color: #6b7280;">${model.Date}</td>
+                        <td style="text-align: center; color: #6b7280;">${model.Released || '—'}</td>
+                        <td style="text-align: center; color: #6b7280;">${model.Evaluated || '—'}</td>
                         <td style="text-align: center;">
                             <span class="badge ${modalityClass}">${model.Modality}</span>
                         </td>
@@ -964,7 +972,9 @@
             const hasParams = r.size && /[\d.]+\s*b/i.test(String(r.size));
             const extra = r.noDate
                 ? '<div style="color:#cbd5e1;">Chance baseline (score only)</div>'
-                : '<div style="color:#cbd5e1;">Released: ' + r.date + '</div>'
+                  + (r.evaluated ? '<div style="color:#cbd5e1;">Evaluated: ' + r.evaluated + '</div>' : '')
+                : '<div style="color:#cbd5e1;">Released: ' + r.released + '</div>'
+                  + '<div style="color:#cbd5e1;">Evaluated: ' + r.evaluated + '</div>'
                   + (hasParams ? '<div style="color:#cbd5e1;">Parameters: ' + r.size + '</div>' : '')
                   + '<div style="color:#cbd5e1;">License: ' + r.license + '</div>';
             el.innerHTML =
@@ -1036,7 +1046,8 @@
             // Build rows; x uses a COMPRESSED axis = rank of the unique release date,
             // so empty calendar gaps shrink and same-week clusters get room to breathe.
             const raw = leaderboardData
-                .map(m => ({ ts: new Date(m.Date).getTime(), y: m.Overall, m }))
+                .filter(m => catOf(m.License) !== 'baseline')
+                .map(m => ({ ts: new Date(m.Released).getTime(), y: m.Overall, m }))
                 .filter(r => !isNaN(r.ts) && r.y != null);
             if (!raw.length) return;
 
@@ -1053,7 +1064,8 @@
 
             const mkPoint = (r) => ({
                 x: r.x, y: r.y,
-                name: r.m.Name, size: r.m.Size, date: r.m.Date, license: r.m.License,
+                name: r.m.Name, size: r.m.Size, released: r.m.Released,
+                evaluated: r.m.Evaluated, license: r.m.License,
                 logo: logoFor(r.m.Name),
             });
 
@@ -1098,14 +1110,17 @@
             });
 
             // --- Chance baselines: horizontal dashed lines (score only, no release date) ---
-            rows.filter(r => catOf(r.m.License) === 'baseline').forEach(r => {
+            leaderboardData.filter(m => catOf(m.License) === 'baseline').forEach(m => {
                 const pts = [];
                 for (let i = 0; i <= 16; i++) {
                     const x = xLo + (xHi - xLo) * (i / 16);
-                    pts.push({ x: x, y: r.y, name: r.m.Name, license: r.m.License, noDate: true });
+                    pts.push({
+                        x: x, y: m.Overall, name: m.Name, license: m.License,
+                        evaluated: m.Evaluated, noDate: true
+                    });
                 }
                 datasets.push({
-                    label: r.m.Name, isBaseline: true, type: 'line', data: pts,
+                    label: m.Name, isBaseline: true, type: 'line', data: pts,
                     borderColor: PERF_COLORS['baseline'], borderWidth: 1.2, borderDash: [4, 4],
                     pointRadius: 0, pointHoverRadius: 0, fill: false, order: 1,
                 });
