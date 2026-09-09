@@ -351,24 +351,23 @@
 
         .leaderboard-expand-btn {
             position: absolute;
-            top: 0.62rem;
-            right: 0.72rem;
+            top: 0.5rem;
+            right: 0.5rem;
             z-index: 40;
-            width: 1.8rem;
-            height: 1.8rem;
+            width: 2rem;
+            height: 2rem;
             display: inline-flex;
             align-items: center;
             justify-content: center;
             border: 0;
-            border-radius: 0.375rem;
+            border-radius: 0.5rem;
             background: transparent;
-            color: #9ca3af;
+            color: #676767;
             box-shadow: none;
             font: inherit;
-            font-size: 0.875rem;
             opacity: 0;
             pointer-events: none;
-            transition: opacity 0.15s ease, color 0.15s ease, background 0.15s ease;
+            transition: opacity 0.12s ease, background-color 0.12s ease, color 0.12s ease;
             cursor: pointer;
         }
 
@@ -380,9 +379,37 @@
 
         .leaderboard-expand-btn:hover,
         .leaderboard-expand-btn:focus-visible {
-            color: #374151;
-            background: #f3f4f6;
+            color: #2f2f2f;
+            background: #f2f2f2;
             outline: none;
+        }
+
+        .expand-table-tooltip {
+            position: absolute;
+            top: calc(100% + 0.35rem);
+            right: 0;
+            z-index: 100;
+            padding: 0.3rem 0.5rem;
+            border-radius: 0.375rem;
+            background: #171717;
+            color: #ffffff;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 500;
+            line-height: 1.25;
+            white-space: nowrap;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-2px);
+            pointer-events: none;
+            transition: opacity 0.1s ease, transform 0.1s ease, visibility 0.1s ease;
+        }
+
+        .leaderboard-expand-btn:hover .expand-table-tooltip,
+        .leaderboard-expand-btn:focus-visible .expand-table-tooltip {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
         }
 
         .leaderboard-compact-wrap #leaderboardTable thead th:last-child {
@@ -625,11 +652,11 @@
         }
 
         .leaderboard-expand-btn svg {
-            width: 15px;
-            height: 15px;
+            width: 16px;
+            height: 16px;
             fill: none;
             stroke: currentColor;
-            stroke-width: 1.25;
+            stroke-width: 1.5;
             stroke-linecap: round;
             stroke-linejoin: round;
         }
@@ -933,19 +960,19 @@
         </div>
         
         <p style="color: #9ca3af; font-size: 0.875rem; margin-bottom: 1rem;">
-            Last updated: <span id="lastUpdate">09/09/2026 18:08 KST</span>
+            Last updated: <span id="lastUpdate">09/09/2026 18:34 KST</span>
         </p>
         
         <div class="table-wrapper leaderboard-compact-wrap">
             <button id="expandLeaderboardBtn" class="leaderboard-expand-btn"
-                    type="button" aria-label="Expand detailed leaderboard"
-                    title="Expand detailed leaderboard">
+                    type="button" aria-label="Expand table">
                 <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                    <path d="M9.25 3.75H3.75v5.5"></path>
-                    <path d="M3.75 3.75 9.5 9.5"></path>
-                    <path d="M14.75 20.25h5.5v-5.5"></path>
-                    <path d="m20.25 20.25-5.75-5.75"></path>
+                    <path d="M14 4h6v6"></path>
+                    <path d="m20 4-7 7"></path>
+                    <path d="M10 20H4v-6"></path>
+                    <path d="m4 20 7-7"></path>
                 </svg>
+                <span class="expand-table-tooltip" role="tooltip">Expand table</span>
             </button>
             <table id="leaderboardTable">
                 <thead>
