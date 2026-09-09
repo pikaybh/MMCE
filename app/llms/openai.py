@@ -18,6 +18,57 @@ class OpenAI(LLMBase):
 
     models = [
         LanguageModel(
+            name="GPT-6 Astra",
+            description="Our most capable model, built for the hardest end-to-end work",
+            size=ModelSize(parameters="unknown", aunounced=False),
+            version=ModelVersion(
+                releases=["gpt-6-astra"],
+                stable="gpt-6-astra"
+            ),
+            modality=Modality(
+                input_type=["text", "image"],
+                output_type=["text"]
+            ),
+            features={
+                "context_window": 1_050_000,
+                "max_output_tokens": 128_000,
+                "reasoning": True,
+                "reasoning_efforts": ["low", "medium", "high", "xhigh", "max"],
+                "function_calling": True,
+                "structured_output": True,
+            },
+            pricing=Pricing(
+                text_input=10.00,
+                text_cached_input=1.00,
+                text_output=50.00
+            )
+        ),
+        LanguageModel(
+            name="GPT-5.4",
+            description="...",
+            size=ModelSize(parameters="unknown", aunounced=False),
+            version=ModelVersion(
+                releases=["gpt-5.4-2026-03-05"],
+                stable="gpt-5.4"
+            ),
+            modality=Modality(
+                input_type=["text", "image"],
+                output_type=["text"]
+            ),
+            features={
+                "context_window": 400_000,
+                "max_output_tokens": 128_000,
+                "reasoning": True,
+                "function_calling": True,
+                "structured_output": True,
+            },
+            pricing=Pricing(
+                text_input=2.00,
+                text_cached_input=0.20,
+                text_output=16.00
+            )
+        ),
+        LanguageModel(
             name="GPT-5",
             description="The best model for coding and agentic tasks across domains",
             size=ModelSize(parameters="unknown", aunounced=False),

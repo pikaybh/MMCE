@@ -193,7 +193,7 @@ class APIBase:
         else:
             content = text_prompt
 
-        if "gpt-5" in self.model_id:
+        if "gpt-5" in self.model_id or "gpt-6-astra" in self.model_id:
             return [
                 {"role": "system", "content": self.prompt.system},
                 {"role": "user", "content": content}
@@ -349,15 +349,33 @@ class APIBase:
                 "result": result_file
             }
 
-        # dataset = self._load_dataset(subset, split)
-        dataset = load_dataset(
-            path=self.ds_path,
-            name=subset,
-            split=split,
-            cache_dir=self.ds_cache_path,
-            verification_mode="no_checks",
-            features=call_features(subset),
-        )
+        # Load the exact split parquet directly for Hub-hosted datasets.
+        # This avoids cross-split schema inference failures when one split has
+        # image bytes and another represents the same image fields as null.
+        if (
+            isinstance(self.ds_path, str)
+            and "/" in self.ds_path
+            and not os.path.exists(self.ds_path)
+        ):
+            from huggingface_hub import hf_hub_download
+            import pyarrow.parquet as pq
+
+            parquet_path = hf_hub_download(
+                repo_id=self.ds_path,
+                repo_type="dataset",
+                filename=f"{subset}/{split}.parquet",
+                token=os.getenv("HF_TOKEN") or os.getenv("HUGGINGFACE_HUB_TOKEN") or None,
+            )
+            dataset = pq.read_table(parquet_path).to_pylist()
+        else:
+            dataset = load_dataset(
+                path=self.ds_path,
+                name=subset,
+                split=split,
+                cache_dir=self.ds_cache_path,
+                verification_mode="no_checks",
+                features=call_features(subset),
+            )
 
         results = []
         for sample in tqdm(dataset, desc=f"Processing: {subset}/{split}"):
@@ -450,7 +468,6 @@ class APIBase:
                 current_bytes = image_bytes
                 attempt_idx = 1
                 while attempts_left > 0:
-                    print(f"{current_bytes[:80]}")
                     prompt_msgs = self.construct_prompt(
                         question=handler['question'],
                         options=handler['options'],

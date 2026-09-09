@@ -74,7 +74,14 @@ class GPUFreeAPI(APIBase):
     def __init__(self, model_id: str, **kwargs):
         super().__init__(**kwargs)
         self.model_id = model_id
-        if "gpt-5" in model_id:
+        model_name = model_id.split("/")[-1]
+        if model_name == "gpt-6-astra":
+            self._model = _OpenAIHTTPChatInvoker(
+                model=model_name,
+                api_key=os.getenv("OPENAI_API_KEY", ""),
+            )
+        elif "gpt-5" in model_id:
+            # Preserve the existing benchmark behavior for prior GPT-5-family runs.
             self._model = _OpenAIHTTPChatInvoker(
                 model="gpt-5",
                 api_key=os.getenv("OPENAI_API_KEY", ""),

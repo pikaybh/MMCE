@@ -1,0 +1,19 @@
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" role="img">
+  <title>LLaVA</title>
+  <!-- mountain body -->
+  <path d="M4 58 L23.5 27 Q26 23 29.5 25.8 L34.5 25.8 Q38 23 40.5 27 L60 58 Z" fill="#3f3f46"/>
+  <!-- lighter left face -->
+  <path d="M4 58 L23.5 27 Q25 24.5 27.5 25.6 L23 58 Z" fill="#57575f"/>
+  <!-- crater lava pool -->
+  <path d="M23.5 27 Q32 33 40.5 27 Q38 23 34.5 25.8 L29.5 25.8 Q26 23 23.5 27 Z" fill="#dc2626"/>
+  <!-- lava flow down the front -->
+  <path d="M30 28.5 C29 35 31.6 41 30.2 49 C29.6 53 31.8 55.5 30.8 58 L35.6 58 C35.6 54 35.6 49 36.6 43 C37.7 37 35.4 31 34.4 28.5 Z" fill="#f97316"/>
+  <!-- eruption: central + side spurts -->
+  <path d="M32 23 C31 16.5 31 12 32 7 C33 12 33 16.5 32 23 Z" fill="#ef4444"/>
+  <path d="M27 24 C24 19 22 15.5 19.5 12.5 C23 14.5 25.6 18.5 28.2 24 Z" fill="#f97316"/>
+  <path d="M37 24 C40 19 42 15.5 44.5 12.5 C41 14.5 38.4 18.5 35.8 24 Z" fill="#f97316"/>
+  <!-- flying droplets -->
+  <circle cx="17.5" cy="11" r="1.8" fill="#ef4444"/>
+  <circle cx="46.5" cy="11" r="1.8" fill="#ef4444"/>
+  <circle cx="32" cy="4.2" r="1.6" fill="#f97316"/>
+</svg>

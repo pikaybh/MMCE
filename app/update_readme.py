@@ -29,7 +29,7 @@ PROMPTS_DIR = os.path.join(REPO_ROOT, "prompts")
 KNOWN_LOCALES = {"en", "ko", "zh", "ja", "es", "fr", "de", "it", "pt", "ru"}
 
 # Static README template. The {LEADERBOARD} placeholder will be replaced with generated HTML tables.
-README_TEMPLATE = """# MMCE: A Multimodal Knowledge and Reasoning Benchmark for Korean Construction Engineering & Management
+README_TEMPLATE = """# MMCE: A Multimodal Multitask Understanding and Reasoning Benchmark for Expert Artificial Intelligence in Construction Engineering
 
 {LEADERBOARD}
 
@@ -76,6 +76,58 @@ uv run python -m app.update_readme
 ```
 
 The updater prefers `output/mcqa`; if absent, it falls back to `output/test`.
+
+### Data contamination probes (guided prompting)
+Estimate whether a model has memorized MMCE items (data contamination) by asking it to reconstruct a hidden segment of each question under two conditions — one that reveals the dataset identity (*guided*) and one that hides it (*general*). A large guided-over-general gain, or many exact reproductions, signals contamination. This probe works for every model (closed APIs and open-weight) because it only needs text generation.
+
+```pwsh
+# Reconstruct the verbatim answer options (most discriminative)
+uv run dev/contamination_guided_prompting.py run --model gpt-4.1 --locale en --splits test --subjects '["Materials","Architectural_Planning"]' --target options --limit 50
+
+# Reconstruct the second half of the question text
+uv run dev/contamination_guided_prompting.py run --model gemini-2.5-pro --target question_second_half --limit 30
+```
+
+Flags: `--target options|question_second_half`, `--limit <N>` caps items per subject/split (`0` = all), `--override` re-runs existing outputs, `--skip_pattern_options` (default `True`) drops numeric/code/template-like option sets (e.g. `KS A/B/C`, `50/100/150 [lx]`) that a model can pattern-guess and that would otherwise inflate the continuous metrics. The number filtered is reported as `pattern_skipped`.
+
+Results are saved under `output/analysis/contamination/guided_prompting/<model>/<locale>/`:
+
+```
+<split>/<subject>.csv            # per-item ROUGE-L / seq-ratio / exact-match for both conditions, + reconstructed text
+<split>/<subject>.summary.json   # per-subject aggregates
+summary.csv                      # across subjects/splits; key columns: delta_rougeL (guided − general), guided_exact_match_mean
+```
+
+### Data contamination — Min-K% Prob & perplexity (vLLM-served models only)
+These two probes need *input-token* log-probabilities, which only an open-weight model **served by vLLM** exposes (via the `/v1/completions` echo). Closed APIs (GPT/Claude/Gemini) and Ollama-served models are not supported. Set `VLLM_ENDPOINT` (and `VLLM_COOKIE` if the endpoint is authenticated); pass `--served_model_name` when the name the server registers differs from the leaderboard name.
+
+**Min-K% Prob** (Shi et al. 2023) averages the `k%` least-likely tokens of each question. A higher (less negative) score means fewer surprising tokens — i.e. the text is more likely to have been seen in pretraining. There is no absolute threshold, so interpret it *comparatively* against a control split:
+
+```pwsh
+uv run dev/contamination_minkprob.py run --model deepseek-vl2 --locale en --splits test --control_split val --limit 100
+```
+
+**Perplexity paraphrase** (PaCoST-style) generates `N` meaning-preserving paraphrases per question with a paraphraser model (default `gpt-4.1`), then compares the perplexity of the original vs its paraphrases under the target model. A large positive `delta_mean` (original much easier than its paraphrases) signals memorization. Paraphrases are cached for reuse.
+
+```pwsh
+uv run dev/contamination_ppl_paraphrase.py run --target_model deepseek-vl2 --paraphraser gpt-4.1 --locale en --splits test --n_paraphrases 3 --limit 50
+```
+
+Both write per-item CSVs, per-subject `*.summary.json`, and an aggregate `summary.csv` under `output/analysis/contamination/{{minkprob,ppl_paraphrase}}/<model>/<locale>/`. Shared logic (dataset loading, the vLLM logprob client, and the Min-K%/perplexity math) lives in `dev/contamination_common.py`.
+
+### Data contamination — Min-K%++ (local transformers backend)
+Min-K%++ (Zhang et al. 2024) improves Min-K% by standardizing each token's log-prob by the mean/variance of the model's *full* next-token distribution. That needs raw logits over the whole vocabulary, so it runs a **locally loaded** open-weight model (HuggingFace transformers; GPU recommended) — not via any API, including the vLLM endpoint (which only exposes top-N logprobs). `dev/contamination_minkpp.py` computes Min-K%++ along with Min-K%, loss, zlib and perplexity in one pass.
+
+```pwsh
+# 0) sanity-check the implementation (the scoring mirrors the authors' run.py)
+uv run dev/contamination_minkpp.py selftest                       # math only, no model
+uv run dev/contamination_minkpp.py verify --model EleutherAI/pythia-2.8b   # reproduce authors' WikiMIA AUROC
+
+# 1) score MMCE with a local model; compare a suspect split against a control split
+uv run dev/contamination_minkpp.py run --model Qwen/Qwen3-8B --locale en --splits test --control_split val --limit 100
+```
+
+`selftest` proves the scoring is bit-identical (<=1e-6) to a verbatim copy of the authors' code and to an independent numpy reference. `verify` recomputes the WikiMIA AUROC and diffs it against the authors' published results CSV — note exact reproduction requires matching their model **and** dtype on your own hardware (logits are not bit-reproducible across GPUs/precisions). MMCE has no member/non-member labels, so interpret `run` outputs comparatively (a higher `mink++` mean on `test` than on a control split suggests test-set leakage). Outputs land under `output/analysis/contamination/minkpp/<model>/<locale>/`.
 
 ### Prompts
 Prompts live under `prompts/<locale>/...`. Pick a prompt by name with `--prompt` (e.g., `test`, `mcqa`).

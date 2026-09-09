@@ -511,6 +511,11 @@
     <!-- Experiment Results Header -->
     <section class="section" style="border-top: 2px solid #e5e7eb; padding-top: 3rem;">
         <h1 style="font-size: 2.5rem; font-weight: 700; color: #1f2937; margin-bottom: 2rem;">Experiment Results</h1>
+
+        <div style="position: relative; height: 600px;">
+            <canvas id="perfChart"></canvas>
+        </div>
+        <p id="perfChartNote" style="color: #9ca3af; font-size: 0.8125rem; margin-top: 0.75rem;"></p>
     </section>
 
     <!-- Leaderboard -->
@@ -737,9 +742,10 @@
                 const response = await fetch('https://pikaybh.github.io/MMCE/data.json');
                 leaderboardData = await response.json();
                 updateLeaderboard('Overall');
+                initPerfChart();
             } catch (error) {
                 console.error('Error fetching leaderboard data:', error);
-                document.getElementById('leaderboardBody').innerHTML = 
+                document.getElementById('leaderboardBody').innerHTML =
                     '<tr><td colspan="7" style="text-align: center; padding: 2rem; color: #9ca3af;">Failed to load leaderboard data</td></tr>';
             }
         }
@@ -794,6 +800,386 @@
         document.getElementById('btnOverall').addEventListener('click', () => updateLeaderboard('Overall'));
         document.getElementById('btnVal').addEventListener('click', () => updateLeaderboard('Val'));
         document.getElementById('btnTest').addEventListener('click', () => updateLeaderboard('Test'));
+
+        // ----------------------------------------------------------------- //
+        // Performance scatter (release date vs MMCE Overall) with trend fits
+        // ----------------------------------------------------------------- //
+        let perfChart = null;
+        const logoImgCache = {};
+
+        // Custom hover mode: treat a proprietary model's floating logo as part of its
+        // point, so hovering the logo shows the same tooltip as hovering the dot.
+        if (window.Chart && Chart.Interaction && !Chart.Interaction.modes.pointOrLogo) {
+            Chart.Interaction.modes.pointOrLogo = function (chart, e, options, useFinalPosition) {
+                const near = Chart.Interaction.modes.nearest(chart, e, { intersect: true }, useFinalPosition);
+                if (near.length) return near;
+                for (const b of (chart.$logoBoxes || [])) {
+                    if (e.x >= b.x0 && e.x <= b.x1 && e.y >= b.y0 && e.y <= b.y1) {
+                        return [{ element: chart.getDatasetMeta(b.di).data[b.i], datasetIndex: b.di, index: b.i }];
+                    }
+                }
+                // baseline dashed lines: hover anywhere along the line
+                for (const L of (chart.$baselineLines || [])) {
+                    if (Math.abs(e.y - L.y) <= 5) {
+                        const meta = chart.getDatasetMeta(L.di);
+                        let bi = 0, bd = Infinity;
+                        meta.data.forEach(function (pt, k) { const d = Math.abs(pt.x - e.x); if (d < bd) { bd = d; bi = k; } });
+                        return [{ element: meta.data[bi], datasetIndex: L.di, index: bi }];
+                    }
+                }
+                return [];
+            };
+        }
+
+        const PERF_COLORS = {
+            'proprietary': '#2563eb',
+            'open-source': '#059669',
+            'baseline':    '#9ca3af',
+            'overall':     '#111827',
+        };
+        const LICENSE_CATS = [
+            { key: 'proprietary', label: 'Proprietary' },
+            { key: 'open-source', label: 'Open-source' },
+        ];
+
+        function catOf(license) {
+            if (license === 'proprietary') return 'proprietary';
+            if (license === 'open-source') return 'open-source';
+            return 'baseline';
+        }
+
+        // Provider logo for any real model (drawn beside the dot + shown in tooltip).
+        function logoFor(name) {
+            const n = (name || '').toLowerCase();
+            if (n.includes('gemini'))   return 'inc/Gemini.svg';
+            if (n.includes('claude'))   return 'inc/anthropic.svg';
+            if (n.includes('llava'))    return 'inc/llava.svg';
+            if (n.includes('llama'))    return 'inc/meta.svg';
+            if (n.includes('deepseek')) return 'inc/deepseek.svg';
+            if (n.includes('qwen'))     return 'inc/Qwen.svg';
+            if (n.includes('gpt') || n.includes('openai')) return 'inc/openai.svg';
+            return null;
+        }
+
+        function fmtDateTick(ms) {
+            const d = new Date(ms);
+            return d.getFullYear() + '.' + String(d.getMonth() + 1).padStart(2, '0');
+        }
+
+        function loadLogo(src) {
+            return new Promise((resolve) => {
+                if (logoImgCache[src]) return resolve(logoImgCache[src]);
+                const img = new Image();
+                img.width = 64; img.height = 64;
+                img.onload = () => { logoImgCache[src] = img; resolve(img); };
+                img.onerror = () => resolve(null);
+                img.src = src;
+            });
+        }
+
+        // Ordinary least squares; returns predictor, residual SD, and the stats
+        // (mean x, Sxx) needed to draw a proper hourglass prediction band.
+        function fit(rows) {
+            const n = rows.length;
+            if (n < 2) return null;
+            const xbar = rows.reduce((s, r) => s + r.x, 0) / n;
+            const ybar = rows.reduce((s, r) => s + r.y, 0) / n;
+            let Sxx = 0, Sxy = 0;
+            for (const r of rows) { const dx = r.x - xbar; Sxx += dx * dx; Sxy += dx * (r.y - ybar); }
+            if (Sxx === 0) return null;
+            const b = Sxy / Sxx, a = ybar - b * xbar;
+            const predict = (x) => a + b * x;
+            let ss = 0;
+            for (const r of rows) { const e = r.y - predict(r.x); ss += e * e; }
+            const resStd = Math.sqrt(ss / Math.max(1, n - 2));
+            return { predict, resStd, n, xbar, Sxx };
+        }
+
+        // Extend every fit across the full x-axis (x0..x1) so nothing floats mid-plot.
+        function trendDataset(label, color, rows, dash, width, x0, x1) {
+            const f = fit(rows);
+            if (!f) return null;
+            return {
+                label: label, type: 'line',
+                data: [{ x: x0, y: f.predict(x0) }, { x: x1, y: f.predict(x1) }],
+                borderColor: color, borderWidth: width || (dash ? 2.5 : 1.6),
+                borderDash: dash || [], pointRadius: 0, pointHoverRadius: 0,
+                fill: false, order: 2, tension: 0,
+            };
+        }
+
+        // Plugin: draw provider logos next to proprietary dots.
+        const proprietaryLogoPlugin = {
+            id: 'proprietaryLogos',
+            afterDatasetsDraw(chart) {
+                const ctx = chart.ctx;
+                chart.$logoBoxes = [];      // hover hitboxes for floating logos
+                chart.$baselineLines = [];  // hover targets for baseline dashed lines
+                chart.data.datasets.forEach((ds, di) => {
+                    const meta = chart.getDatasetMeta(di);
+                    if (meta.hidden) return;
+                    if (ds.isBaseline) {
+                        if (meta.data[0]) chart.$baselineLines.push({ di: di, y: meta.data[0].y });
+                        return;
+                    }
+                    meta.data.forEach((pt, i) => {
+                        const src = ds.data[i] && ds.data[i].logo;
+                        const img = src && logoImgCache[src];
+                        if (!img) return;
+                        const s = 14, ox = pt.x + 9, oy = pt.y - s - 8;  // upper-right, a bit away
+                        ctx.save();
+                        // no background — let the logo float, with a soft shadow for legibility
+                        ctx.shadowColor = 'rgba(0,0,0,0.30)';
+                        ctx.shadowBlur = 4;
+                        ctx.shadowOffsetX = 0;
+                        ctx.shadowOffsetY = 1;
+                        ctx.drawImage(img, ox, oy, s, s);
+                        ctx.restore();
+                        chart.$logoBoxes.push({ di: di, i: i, x0: ox, y0: oy, x1: ox + s, y1: oy + s });
+                    });
+                });
+            },
+        };
+
+        // External HTML tooltip so we can render a logo image inside it.
+        function perfTooltip(context) {
+            const { chart, tooltip } = context;
+            let el = document.getElementById('perfTooltipBox');
+            if (!el) {
+                el = document.createElement('div');
+                el.id = 'perfTooltipBox';
+                el.style.cssText = 'position:absolute;pointer-events:none;background:#1f2937;color:#fff;'
+                    + 'border-radius:8px;padding:10px 12px;font-size:0.8rem;line-height:1.45;'
+                    + 'box-shadow:0 4px 12px rgba(0,0,0,.25);opacity:0;transition:opacity .12s;z-index:50;max-width:260px;';
+                document.body.appendChild(el);
+            }
+            if (tooltip.opacity === 0) { el.style.opacity = 0; return; }
+            const dp = tooltip.dataPoints && tooltip.dataPoints[0];
+            if (!dp || !dp.raw || dp.raw.name === undefined) { el.style.opacity = 0; return; }
+            const r = dp.raw;
+            const logo = r.logo
+                ? '<img src="' + r.logo + '" alt="" style="width:22px;height:22px;margin-right:8px;'
+                  + 'background:#fff;border-radius:4px;padding:2px;flex:none;">'
+                : '';
+            const hasParams = r.size && /[\d.]+\s*b/i.test(String(r.size));
+            const extra = r.noDate
+                ? '<div style="color:#cbd5e1;">Chance baseline (score only)</div>'
+                : '<div style="color:#cbd5e1;">Released: ' + r.date + '</div>'
+                  + (hasParams ? '<div style="color:#cbd5e1;">Parameters: ' + r.size + '</div>' : '')
+                  + '<div style="color:#cbd5e1;">License: ' + r.license + '</div>';
+            el.innerHTML =
+                '<div style="display:flex;align-items:center;font-weight:600;margin-bottom:4px;">'
+                + logo + '<span>' + r.name + '</span></div>'
+                + '<div>Overall: ' + r.y.toFixed(1) + '%</div>'
+                + extra;
+            const rect = chart.canvas.getBoundingClientRect();
+            el.style.opacity = 1;
+            el.style.left = (window.scrollX + rect.left + tooltip.caretX + 14) + 'px';
+            el.style.top  = (window.scrollY + rect.top + tooltip.caretY - 10) + 'px';
+        }
+
+        // Custom legend overlaid in the chart's bottom-right corner.
+        // Categories show as square dots; fits / baselines show as lines. Click to toggle.
+        function buildPerfLegend(chart) {
+            const parent = chart.canvas.parentNode;
+            let box = document.getElementById('perfLegend');
+            if (!box) {
+                box = document.createElement('div');
+                box.id = 'perfLegend';
+                box.style.cssText = 'position:absolute;right:40px;bottom:104px;display:flex;flex-direction:column;'
+                    + 'gap:5px;background:rgba(255,255,255,0.82);padding:9px 12px;border-radius:6px;'
+                    + "font:500 11px/1.2 'Inter',sans-serif;color:#374151;box-shadow:0 1px 4px rgba(0,0,0,0.08);";
+                parent.appendChild(box);
+            }
+            const items = [
+                { label: 'Proprietary',     marker: 'square', color: PERF_COLORS['proprietary'] },
+                { label: 'Open-source',     marker: 'square', color: PERF_COLORS['open-source'] },
+                { label: 'Proprietary fit', marker: 'line',   color: '#2563eb' },
+                { label: 'Open-source fit', marker: 'line',   color: '#059669' },
+                { label: 'Overall fit',     marker: 'line',   color: '#111827', dash: true },
+                { label: 'Chance baseline', marker: 'line',   color: PERF_COLORS['baseline'], dash: true, baseline: true },
+            ];
+            const matches = (it, d) => it.baseline ? !!d.isBaseline : (d.label === it.label);
+            box.innerHTML = '';
+            items.forEach((it) => {
+                let has = false, anyVisible = false;
+                chart.data.datasets.forEach((d, i) => {
+                    if (matches(it, d)) { has = true; if (!chart.getDatasetMeta(i).hidden) anyVisible = true; }
+                });
+                if (!has) return;
+                const off = !anyVisible;
+                const inner = it.marker === 'square'
+                    ? '<span style="width:11px;height:11px;border-radius:2px;display:inline-block;background:' + it.color + '"></span>'
+                    : '<span style="width:20px;display:inline-block;border-top:2.5px ' + (it.dash ? 'dashed' : 'solid') + ' ' + it.color + '"></span>';
+                const mk = '<span style="width:22px;flex:none;display:inline-flex;align-items:center;justify-content:center">' + inner + '</span>';
+                const row = document.createElement('div');
+                row.style.cssText = 'display:flex;align-items:center;gap:9px;cursor:pointer;opacity:' + (off ? '0.4' : '1');
+                row.innerHTML = mk + '<span style="' + (off ? 'text-decoration:line-through' : '') + '">' + it.label + '</span>';
+                row.onclick = function () {
+                    let vis = false;
+                    chart.data.datasets.forEach((d, i) => { if (matches(it, d) && !chart.getDatasetMeta(i).hidden) vis = true; });
+                    chart.data.datasets.forEach((d, i) => { if (matches(it, d)) chart.getDatasetMeta(i).hidden = vis; });
+                    chart.update();
+                    buildPerfLegend(chart);
+                };
+                box.appendChild(row);
+            });
+        }
+
+        async function initPerfChart() {
+            await Promise.all(['inc/Gemini.svg', 'inc/openai.svg', 'inc/anthropic.svg',
+                'inc/meta.svg', 'inc/llava.svg', 'inc/deepseek.svg', 'inc/Qwen.svg'].map(loadLogo));
+            renderPerfChart();
+        }
+
+        function renderPerfChart() {
+            // Build rows; x uses a COMPRESSED axis = rank of the unique release date,
+            // so empty calendar gaps shrink and same-week clusters get room to breathe.
+            const raw = leaderboardData
+                .map(m => ({ ts: new Date(m.Date).getTime(), y: m.Overall, m }))
+                .filter(r => !isNaN(r.ts) && r.y != null);
+            if (!raw.length) return;
+
+            const uniqDates = [...new Set(raw.map(r => r.ts))].sort((a, b) => a - b);
+            const rows = [];
+            uniqDates.forEach((ts, i) => {
+                const members = raw.filter(r => r.ts === ts);
+                const k = members.length;
+                members.forEach((r, j) => {
+                    const off = k > 1 ? (j - (k - 1) / 2) * 0.16 : 0;  // spread same-date points
+                    rows.push({ x: i + off, y: r.y, m: r.m });
+                });
+            });
+
+            const mkPoint = (r) => ({
+                x: r.x, y: r.y,
+                name: r.m.Name, size: r.m.Size, date: r.m.Date, license: r.m.License,
+                logo: logoFor(r.m.Name),
+            });
+
+            const xLo = -0.3, xHi = (uniqDates.length - 1) + 0.3;  // full plotted x-range incl. padding
+            const datasets = [];
+
+            // --- Variance band: ±1σ residuals around the overall (non-baseline) fit ---
+            const modelRows = rows.filter(r => catOf(r.m.License) !== 'baseline');
+            const fOverall = fit(modelRows);
+            if (fOverall) {
+                const { predict, resStd, n, xbar, Sxx } = fOverall;
+                // ±1σ prediction band: narrowest at the mean (x̄), flaring toward the
+                // extremes — the usual hourglass shape, not parallel lines.
+                const halfW = (x) => resStd * Math.sqrt(1 + 1 / n + (Sxx > 0 ? (x - xbar) * (x - xbar) / Sxx : 0));
+                const STEPS = 48, lo = [], hi = [];
+                for (let i = 0; i <= STEPS; i++) {
+                    const x = xLo + (xHi - xLo) * (i / STEPS);
+                    const w = halfW(x);
+                    lo.push({ x, y: predict(x) - w });
+                    hi.push({ x, y: predict(x) + w });
+                }
+                datasets.push({
+                    label: '_bandLow', type: 'line', data: lo,
+                    borderColor: 'transparent', pointRadius: 0, pointHoverRadius: 0, fill: false, order: 0,
+                });
+                datasets.push({
+                    label: '_bandHigh', type: 'line', data: hi,
+                    borderColor: 'transparent', backgroundColor: 'rgba(17,24,39,0.06)',
+                    pointRadius: 0, pointHoverRadius: 0, fill: '-1', order: 0,
+                });
+            }
+
+            // --- Colored dots per license category (real models) ---
+            LICENSE_CATS.forEach(c => {
+                datasets.push({
+                    label: c.label,
+                    data: rows.filter(r => catOf(r.m.License) === c.key).map(mkPoint),
+                    backgroundColor: PERF_COLORS[c.key],
+                    borderColor: '#ffffff', borderWidth: 1.5,
+                    pointRadius: 5, pointHoverRadius: 7, order: 3,
+                });
+            });
+
+            // --- Chance baselines: horizontal dashed lines (score only, no release date) ---
+            rows.filter(r => catOf(r.m.License) === 'baseline').forEach(r => {
+                const pts = [];
+                for (let i = 0; i <= 16; i++) {
+                    const x = xLo + (xHi - xLo) * (i / 16);
+                    pts.push({ x: x, y: r.y, name: r.m.Name, license: r.m.License, noDate: true });
+                }
+                datasets.push({
+                    label: r.m.Name, isBaseline: true, type: 'line', data: pts,
+                    borderColor: PERF_COLORS['baseline'], borderWidth: 1.2, borderDash: [4, 4],
+                    pointRadius: 0, pointHoverRadius: 0, fill: false, order: 1,
+                });
+            });
+
+            // --- Linear trend lines: proprietary, open-source, overall ---
+            const propRows = rows.filter(r => catOf(r.m.License) === 'proprietary');
+            const openRows = rows.filter(r => catOf(r.m.License) === 'open-source');
+            [
+                trendDataset('Proprietary fit', 'rgba(37,99,235,0.80)', propRows, null, 1.6, xLo, xHi),
+                trendDataset('Open-source fit', 'rgba(5,150,105,0.45)', openRows, null, 1.2, xLo, xHi),
+                trendDataset('Overall fit', PERF_COLORS['overall'], modelRows, [7, 4], 2.5, xLo, xHi),
+            ].forEach(d => { if (d) datasets.push(d); });
+
+            const note = document.getElementById('perfChartNote');
+            note.textContent = 'x-axis: models in release order with compressed spacing (large calendar gaps are '
+                + 'shrunk). Dashed = overall least-squares fit; solid = per-license fits; shaded band = ±1σ of '
+                + 'residuals around the overall fit. Chance baselines are horizontal dashed lines (score only, no '
+                + 'release date) and are excluded from every fit.';
+
+            const cfg = {
+                type: 'scatter',
+                data: { datasets },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    layout: { padding: { top: 30, right: 14, bottom: 6, left: 6 } },
+                    interaction: { mode: 'pointOrLogo', intersect: true },
+                    scales: {
+                        x: {
+                            type: 'linear',
+                            min: xLo, max: xHi,
+                            title: { display: true, text: 'Release date (compressed spacing)', font: { weight: '600' }, color: '#6b7280' },
+                            afterBuildTicks: (axis) => { axis.ticks = uniqDates.map((ts, i) => ({ value: i })); },
+                            ticks: {
+                                autoSkip: false,
+                                maxRotation: 50, minRotation: 50,
+                                font: { size: 10 }, color: '#9ca3af',
+                                callback: (v) => {
+                                    const i = Math.round(v);
+                                    const ts = uniqDates[i];
+                                    if (ts === undefined) return '';
+                                    const d = new Date(ts);
+                                    const md = (d.getMonth() + 1) + '/' + d.getDate();
+                                    const prevY = i > 0 ? new Date(uniqDates[i - 1]).getFullYear() : null;
+                                    const showY = (i === 0) || (d.getFullYear() !== prevY);
+                                    return (showY ? "'" + String(d.getFullYear()).slice(2) + ' ' : '') + md;
+                                },
+                            },
+                            grid: { display: false },
+                        },
+                        y: {
+                            title: { display: true, text: 'MMCE Overall (%)', font: { weight: '600' }, color: '#6b7280' },
+                            min: 20, max: 95,
+                            ticks: { color: '#9ca3af' },
+                            grid: { color: '#f1f5f9' },
+                        },
+                    },
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            enabled: false,
+                            external: perfTooltip,
+                            filter: (item) => item.raw && item.raw.name !== undefined,
+                        },
+                    },
+                },
+                plugins: [proprietaryLogoPlugin],
+            };
+
+            if (perfChart) perfChart.destroy();
+            perfChart = new Chart(document.getElementById('perfChart').getContext('2d'), cfg);
+            buildPerfLegend(perfChart);
+        }
 
         // Carousel functionality
         let currentSlide = 0;
