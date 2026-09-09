@@ -1,0 +1,290 @@
+{
+  "dataset": "pikaybh/MMCE",
+  "requested_model": "gpt-6-astra",
+  "actual_models": {
+    "gpt-6-astra": 4364
+  },
+  "subjects_expected": 11,
+  "splits_expected": 3,
+  "cells_expected": 33,
+  "cells_completed": 33,
+  "examples_expected": 4364,
+  "examples_completed": 4364,
+  "correct": 4038,
+  "accuracy": 0.9252978918423465,
+  "duplicate_id_cells": {
+    "test/Drawing_Interpretation": {
+      "test_Drawing_Interpretation_123": 2,
+      "test_Drawing_Interpretation_124": 2,
+      "test_Drawing_Interpretation_125": 2
+    }
+  },
+  "complete": true,
+  "errors": [],
+  "cells": [
+    {
+      "split": "dev",
+      "subject": "Architectural_Planning",
+      "expected": 3,
+      "completed": 3,
+      "correct": 2,
+      "accuracy": 0.6666666666666666
+    },
+    {
+      "split": "dev",
+      "subject": "Building_System",
+      "expected": 5,
+      "completed": 5,
+      "correct": 5,
+      "accuracy": 1.0
+    },
+    {
+      "split": "dev",
+      "subject": "Comprehensive_Understanding",
+      "expected": 4,
+      "completed": 4,
+      "correct": 4,
+      "accuracy": 1.0
+    },
+    {
+      "split": "dev",
+      "subject": "Construction_Management",
+      "expected": 5,
+      "completed": 5,
+      "correct": 5,
+      "accuracy": 1.0
+    },
+    {
+      "split": "dev",
+      "subject": "Domain_Reasoning",
+      "expected": 3,
+      "completed": 3,
+      "correct": 2,
+      "accuracy": 0.6666666666666666
+    },
+    {
+      "split": "dev",
+      "subject": "Drawing_Interpretation",
+      "expected": 5,
+      "completed": 5,
+      "correct": 4,
+      "accuracy": 0.8
+    },
+    {
+      "split": "dev",
+      "subject": "Interior",
+      "expected": 6,
+      "completed": 6,
+      "correct": 5,
+      "accuracy": 0.8333333333333334
+    },
+    {
+      "split": "dev",
+      "subject": "Materials",
+      "expected": 8,
+      "completed": 8,
+      "correct": 8,
+      "accuracy": 1.0
+    },
+    {
+      "split": "dev",
+      "subject": "Safety_Management",
+      "expected": 4,
+      "completed": 4,
+      "correct": 4,
+      "accuracy": 1.0
+    },
+    {
+      "split": "dev",
+      "subject": "Standard_Nomenclature",
+      "expected": 5,
+      "completed": 5,
+      "correct": 5,
+      "accuracy": 1.0
+    },
+    {
+      "split": "dev",
+      "subject": "Structural_Engineering",
+      "expected": 2,
+      "completed": 2,
+      "correct": 2,
+      "accuracy": 1.0
+    },
+    {
+      "split": "val",
+      "subject": "Architectural_Planning",
+      "expected": 41,
+      "completed": 41,
+      "correct": 40,
+      "accuracy": 0.975609756097561
+    },
+    {
+      "split": "val",
+      "subject": "Building_System",
+      "expected": 49,
+      "completed": 49,
+      "correct": 48,
+      "accuracy": 0.9795918367346939
+    },
+    {
+      "split": "val",
+      "subject": "Comprehensive_Understanding",
+      "expected": 157,
+      "completed": 157,
+      "correct": 130,
+      "accuracy": 0.8280254777070064
+    },
+    {
+      "split": "val",
+      "subject": "Construction_Management",
+      "expected": 34,
+      "completed": 34,
+      "correct": 32,
+      "accuracy": 0.9411764705882353
+    },
+    {
+      "split": "val",
+      "subject": "Domain_Reasoning",
+      "expected": 10,
+      "completed": 10,
+      "correct": 9,
+      "accuracy": 0.9
+    },
+    {
+      "split": "val",
+      "subject": "Drawing_Interpretation",
+      "expected": 9,
+      "completed": 9,
+      "correct": 4,
+      "accuracy": 0.4444444444444444
+    },
+    {
+      "split": "val",
+      "subject": "Interior",
+      "expected": 46,
+      "completed": 46,
+      "correct": 46,
+      "accuracy": 1.0
+    },
+    {
+      "split": "val",
+      "subject": "Materials",
+      "expected": 43,
+      "completed": 43,
+      "correct": 40,
+      "accuracy": 0.9302325581395349
+    },
+    {
+      "split": "val",
+      "subject": "Safety_Management",
+      "expected": 41,
+      "completed": 41,
+      "correct": 39,
+      "accuracy": 0.9512195121951219
+    },
+    {
+      "split": "val",
+      "subject": "Standard_Nomenclature",
+      "expected": 45,
+      "completed": 45,
+      "correct": 45,
+      "accuracy": 1.0
+    },
+    {
+      "split": "val",
+      "subject": "Structural_Engineering",
+      "expected": 34,
+      "completed": 34,
+      "correct": 32,
+      "accuracy": 0.9411764705882353
+    },
+    {
+      "split": "test",
+      "subject": "Architectural_Planning",
+      "expected": 461,
+      "completed": 461,
+      "correct": 428,
+      "accuracy": 0.928416485900217
+    },
+    {
+      "split": "test",
+      "subject": "Building_System",
+      "expected": 367,
+      "completed": 367,
+      "correct": 343,
+      "accuracy": 0.9346049046321526
+    },
+    {
+      "split": "test",
+      "subject": "Comprehensive_Understanding",
+      "expected": 161,
+      "completed": 161,
+      "correct": 136,
+      "accuracy": 0.84472049689441
+    },
+    {
+      "split": "test",
+      "subject": "Construction_Management",
+      "expected": 488,
+      "completed": 488,
+      "correct": 440,
+      "accuracy": 0.9016393442622951
+    },
+    {
+      "split": "test",
+      "subject": "Domain_Reasoning",
+      "expected": 255,
+      "completed": 255,
+      "correct": 232,
+      "accuracy": 0.9098039215686274
+    },
+    {
+      "split": "test",
+      "subject": "Drawing_Interpretation",
+      "expected": 141,
+      "completed": 141,
+      "correct": 113,
+      "accuracy": 0.8014184397163121
+    },
+    {
+      "split": "test",
+      "subject": "Interior",
+      "expected": 357,
+      "completed": 357,
+      "correct": 325,
+      "accuracy": 0.9103641456582633
+    },
+    {
+      "split": "test",
+      "subject": "Materials",
+      "expected": 407,
+      "completed": 407,
+      "correct": 392,
+      "accuracy": 0.9631449631449631
+    },
+    {
+      "split": "test",
+      "subject": "Safety_Management",
+      "expected": 376,
+      "completed": 376,
+      "correct": 345,
+      "accuracy": 0.9175531914893617
+    },
+    {
+      "split": "test",
+      "subject": "Standard_Nomenclature",
+      "expected": 450,
+      "completed": 450,
+      "correct": 450,
+      "accuracy": 1.0
+    },
+    {
+      "split": "test",
+      "subject": "Structural_Engineering",
+      "expected": 342,
+      "completed": 342,
+      "correct": 323,
+      "accuracy": 0.9444444444444444
+    }
+  ]
+}

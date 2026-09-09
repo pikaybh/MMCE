@@ -4,9 +4,9 @@
     "Size": "-",
     "Date": "2026-09-09",
     "Modality": "multimodal",
-    "Overall": 90.1,
-    "Val": 89,
-    "Test": 91.2,
+    "Overall": 92,
+    "Val": 91.4,
+    "Test": 92.7,
     "License": "proprietary"
   },
   {
@@ -60,6 +60,16 @@
     "License": "proprietary"
   },
   {
+    "Name": "GPT-5.2",
+    "Size": "-",
+    "Date": "2026-09-09",
+    "Modality": "multimodal",
+    "Overall": 72.6,
+    "Val": 71.3,
+    "Test": 73.9,
+    "License": "proprietary"
+  },
+  {
     "Name": "GPT-5.1",
     "Size": "-",
     "Date": "2026-09-09",
@@ -80,13 +90,13 @@
     "License": "proprietary"
   },
   {
-    "Name": "GPT-5.2",
+    "Name": "GPT-5.4",
     "Size": "-",
-    "Date": "2026-01-09",
+    "Date": "2026-09-09",
     "Modality": "multimodal",
-    "Overall": 75.5,
-    "Val": 68.7,
-    "Test": 82.3,
+    "Overall": 71.1,
+    "Val": 68.8,
+    "Test": 73.4,
     "License": "proprietary"
   },
   {
