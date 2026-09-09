@@ -575,13 +575,63 @@
             border-bottom: 1px solid #e5e7eb;
         }
 
-        .expanded-leaderboard-table .group-summary,
-        .expanded-leaderboard-table .group-categories,
-        .expanded-leaderboard-table .group-fields,
-        .expanded-leaderboard-table .category-head,
-        .expanded-leaderboard-table .field-head {
+        .expanded-leaderboard-table .expanded-group-row .group-summary {
             color: #374151;
             background: #f9fafb;
+        }
+
+        .expanded-leaderboard-table .expanded-group-row .group-categories {
+            color: #1d4ed8;
+            background: #eff6ff;
+        }
+
+        .expanded-leaderboard-table .expanded-group-row .group-fields {
+            color: #047857;
+            background: #f0fdf4;
+        }
+
+        .expanded-leaderboard-table .category-head {
+            color: #374151;
+            background: #f8fbff;
+        }
+
+        .expanded-leaderboard-table .field-head {
+            color: #374151;
+            background: #f7fdf9;
+        }
+
+        .expanded-tooltip-icon {
+            margin-left: 0.3rem;
+            font-size: 0.75rem;
+            vertical-align: 0.02em;
+        }
+
+        .expanded-tooltip-icon .tooltip-text {
+            width: 220px;
+            margin-left: -110px;
+            white-space: normal;
+            text-transform: none;
+            letter-spacing: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 400;
+            line-height: 1.45;
+            pointer-events: none;
+        }
+
+        .expanded-tooltip-icon:focus-within .tooltip-text {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        .leaderboard-expand-btn svg {
+            width: 15px;
+            height: 15px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.25;
+            stroke-linecap: round;
+            stroke-linejoin: round;
         }
 
         .expanded-leaderboard-table tbody td {
@@ -883,14 +933,19 @@
         </div>
         
         <p style="color: #9ca3af; font-size: 0.875rem; margin-bottom: 1rem;">
-            Last updated: <span id="lastUpdate">09/09/2026 18:00 KST</span>
+            Last updated: <span id="lastUpdate">09/09/2026 18:08 KST</span>
         </p>
         
         <div class="table-wrapper leaderboard-compact-wrap">
             <button id="expandLeaderboardBtn" class="leaderboard-expand-btn"
                     type="button" aria-label="Expand detailed leaderboard"
                     title="Expand detailed leaderboard">
-                <i class="fas fa-up-right-and-down-left-from-center" aria-hidden="true"></i>
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path d="M9.25 3.75H3.75v5.5"></path>
+                    <path d="M3.75 3.75 9.5 9.5"></path>
+                    <path d="M14.75 20.25h5.5v-5.5"></path>
+                    <path d="m20.25 20.25-5.75-5.75"></path>
+                </svg>
             </button>
             <table id="leaderboardTable">
                 <thead>
@@ -1218,6 +1273,13 @@
             return String(value);
         }
 
+        function detailedHeaderTooltip(text) {
+            return '<span class="tooltip-icon expanded-tooltip-icon" tabindex="0">' +
+                '<i class="fas fa-question-circle" aria-hidden="true"></i>' +
+                '<span class="tooltip-text">' + text + '</span>' +
+                '</span>';
+        }
+
         function renderExpandedLeaderboard(split) {
             expandedSplit = split || expandedSplit;
             const table = document.getElementById('expandedLeaderboardTable');
@@ -1268,26 +1330,38 @@
                 '<thead>' +
                     '<tr class="expanded-group-row">' +
                         '<th class="expanded-sticky-rank" rowspan="2">#</th>' +
-                        '<th class="expanded-sticky-model" rowspan="2">Model</th>' +
-                        '<th colspan="' + summaryHeaders.length + '" class="group-summary">Summary</th>' +
+                        '<th class="expanded-sticky-model" rowspan="2">Model' +
+                            detailedHeaderTooltip('The name of the language model being evaluated.') +
+                        '</th>' +
+                        '<th colspan="' + summaryHeaders.length + '" class="group-summary">Summary' +
+                            detailedHeaderTooltip('Aggregate score and model metadata for the selected split.') +
+                        '</th>' +
                         '<th colspan="' + subjects.length + '" class="group-categories">Categories · ' +
-                            subjects.length + ' subjects</th>' +
+                            subjects.length + ' subjects' +
+                            detailedHeaderTooltip('Accuracy grouped by 11 construction-engineering subject categories.') +
+                        '</th>' +
                         '<th colspan="' + dimensions.length + '" class="group-fields">Fields · ' +
-                            dimensions.length + ' dimensions</th>' +
+                            dimensions.length + ' dimensions' +
+                            detailedHeaderTooltip('Accuracy grouped by 5 higher-level capability fields used in MMCE.') +
+                        '</th>' +
                     '</tr>' +
                     '<tr class="expanded-column-row">' +
                         summaryHeaders.map(function (item) {
-                            return '<th title="' + item[1] + '">' + item[0] + '</th>';
+                            return '<th>' + item[0] + detailedHeaderTooltip(item[1] + '.') + '</th>';
                         }).join('') +
                         subjects.map(function (item, index) {
                             return '<th class="category-head ' +
-                                (index === 0 ? 'expanded-divider-left' : '') +
-                                '" title="' + item.label + '">' + item.label + '</th>';
+                                (index === 0 ? 'expanded-divider-left' : '') + '">' +
+                                item.label +
+                                detailedHeaderTooltip('Accuracy on MMCE questions in the ' + item.label + ' subject category.') +
+                            '</th>';
                         }).join('') +
                         dimensions.map(function (item, index) {
                             return '<th class="field-head ' +
-                                (index === 0 ? 'expanded-divider-left' : '') +
-                                '" title="' + item.label + '">' + item.label + '</th>';
+                                (index === 0 ? 'expanded-divider-left' : '') + '">' +
+                                item.label +
+                                detailedHeaderTooltip('Accuracy on MMCE questions mapped to the ' + item.label + ' capability field.') +
+                            '</th>';
                         }).join('') +
                     '</tr>' +
                 '</thead>';
